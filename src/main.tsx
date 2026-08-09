@@ -359,6 +359,21 @@ function HomeRedirect() {
     );
 }
 
+/*
+ * Keep the marketing site and the authenticated platform on distinct public
+ * hostnames while serving one efficiently cached Pages build. Preview and
+ * local hosts intentionally keep the landing page at `/`.
+ */
+function RootRoute() {
+    const hostname = window.location.hostname.toLowerCase();
+
+    if (hostname === "app.smartmasar.net") {
+        return <HomeRedirect />;
+    }
+
+    return <LandingPage />;
+}
+
 function RootLayout() {
     const navigate = useNavigate();
     const { locale } = useI18n();
@@ -391,7 +406,7 @@ function RootLayout() {
             <Routes>
                 <Route
                     path="/"
-                    element={<LandingPage />}
+                    element={<RootRoute />}
                 />
 
                 {/* Public authentication routes */}
