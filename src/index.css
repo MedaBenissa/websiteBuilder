@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Smart Masar brand system. Existing dashboard components use Tailwind's
+   violet scale for interactive states; mapping that semantic accent scale
+   here updates the full authenticated product without fragmenting the UI. */
+@theme {
+    --color-violet-50: #fff8ea;
+    --color-violet-100: #ffedc5;
+    --color-violet-200: #f6c36e;
+    --color-violet-300: #e9a43b;
+    --color-violet-400: #df9624;
+    --color-violet-500: #d98a16;
+    --color-violet-600: #c77b10;
+    --color-violet-700: #a7640a;
+    --color-violet-800: #7f4b0a;
+    --color-violet-900: #593408;
+    --color-violet-950: #321d04;
+}
+
+:root {
+    --brand-navy: #0b1f33;
+    --brand-amber: #d98a16;
+    --brand-cream: #fff8ea;
+    --brand-canvas: #f4f6f7;
+    --brand-border: #dde2e6;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+html[lang="ar"] body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+html[dir="rtl"] .app-sidebar {
+    right: 0;
+    left: auto;
+    border-right-width: 0;
+    border-left: 1px solid rgb(30 41 59);
+}
+
+@media (min-width: 1024px) {
+    html[dir="rtl"] .app-layout-shell {
+        padding-left: 0;
+    }
+
+    html[dir="rtl"] .app-layout-shell[data-sidebar-collapsed="true"] {
+        padding-right: 5rem;
+    }
+
+    html[dir="rtl"] .app-layout-shell[data-sidebar-collapsed="false"] {
+        padding-right: 18rem;
+    }
+}
+
+@media (max-width: 1023px) {
+    html[dir="rtl"] .app-sidebar[data-open="false"] {
+        transform: translateX(100%);
+    }
+
+    html[dir="rtl"] .app-sidebar[data-open="true"] {
+        transform: translateX(0);
+    }
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    text-align: right;
+}
+
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] input[inputmode="numeric"] {
+    direction: ltr;
+    text-align: right;
+}
+
+html[dir="rtl"] [data-no-translate] {
+    direction: ltr;
+}
+
+.data-table th,
+.data-table td {
+    box-sizing: border-box;
+    text-align: start;
+    vertical-align: middle;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    text-align: end;
+}
+
+/* Every interactive control should visibly communicate that it can be used. */
+button:not(:disabled),
+a[href],
+[role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+/* The marketing hero deliberately becomes side-by-side earlier than the app
+   dashboard layouts, keeping its text and product preview connected. */
+@media (min-width: 540px) {
+    .landing-hero {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        align-items: center;
+        column-gap: clamp(2rem, 5vw, 5rem);
+    }
+}
