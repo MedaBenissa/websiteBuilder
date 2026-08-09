@@ -364,7 +364,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         document.documentElement.lang = locale;
         document.documentElement.dir = direction;
         document.body.dir = direction;
-        document.title = locale === "ar" ? "منصة التجارة" : "Commerce Platform";
+        document.title = "SmartMasar";
 
         if (!root) {
             return;
