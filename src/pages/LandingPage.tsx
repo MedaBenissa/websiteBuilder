@@ -239,7 +239,52 @@ export default function LandingPage() {
 
             <section className="border-b border-[#0B1F33]/10 bg-[#FFF8EA]"><div className="mx-auto grid max-w-[86rem] gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8 lg:px-10">{copy.trust.map((item) => <p key={item} className="flex items-center gap-3 text-sm font-black text-[#0B1F33]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D98A16]/60 bg-white text-[#D98A16]"><ShieldCheck size={16} /></span>{item}</p>)}</div></section>
 
-            <section id="platform" className="scroll-mt-5 px-5 py-20 sm:px-8 lg:px-10 lg:py-32"><div className="mx-auto max-w-[86rem]"><div className="mx-auto max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#D98A16]">{copy.platformEyebrow}</p><h2 className="mt-4 text-3xl font-black tracking-[-0.035em] sm:text-5xl">{copy.platformTitle}</h2><p className="mt-5 leading-7 text-slate-600">{copy.platformDescription}</p></div><div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{features.map(({ title, description, icon: Icon }, index) => <article key={title} className={`group rounded-2xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${index === 0 ? "border-[#D98A16]/55 bg-[#FFF8EA]" : "border-[#0B1F33]/10 bg-white hover:border-[#D98A16]/45"}`}><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1F33] text-[#D98A16] transition group-hover:bg-[#D98A16] group-hover:text-[#0B1F33]"><Icon size={21} /></span><h3 className="mt-6 text-base font-black">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p><span className="mt-6 inline-flex text-xs font-black text-[#D98A16]">+</span></article>)}</div></div></section>
+            <section id="platform" className="scroll-mt-5 px-5 py-24 sm:px-8 lg:px-10 lg:py-36">
+                <div className="mx-auto max-w-[86rem]">
+                    <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                        <div dir={isArabic ? "rtl" : "ltr"} className="text-start">
+                            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#D98A16]">{copy.platformEyebrow}</p>
+                            <h2 className="mt-5 max-w-xl text-4xl font-black leading-[1.06] tracking-[-0.045em] sm:text-5xl">{copy.platformTitle}</h2>
+                            <p className="mt-6 max-w-lg leading-8 text-slate-600">{copy.platformDescription}</p>
+                            <a href="#how-it-works" className="mt-8 inline-flex items-center gap-2 border-b-2 border-[#D98A16] pb-1 text-sm font-black text-[#0B1F33] transition hover:text-[#D98A16]">{copy.viewPlatform}<ArrowRight size={16} className="rtl:rotate-180" /></a>
+                            <div className="mt-12 grid grid-cols-3 border-y border-[#0B1F33]/10 py-5">
+                                {copy.trust.map((item, index) => <div key={item} className="px-3 first:ps-0"><p className="text-2xl font-black text-[#D98A16]">0{index + 1}</p><p className="mt-2 text-xs leading-5 text-slate-600">{item}</p></div>)}
+                            </div>
+                        </div>
+
+                        <div dir={isArabic ? "rtl" : "ltr"} className="relative min-h-[31rem] overflow-hidden rounded-[2rem] bg-[#0B1F33] p-5 shadow-[20px_20px_0_rgba(217,138,22,0.22)] sm:p-8">
+                            <div aria-hidden="true" className="absolute -end-24 -top-24 h-64 w-64 rounded-full border-[28px] border-[#D98A16]/30" />
+                            <div aria-hidden="true" className="absolute -bottom-20 -start-10 h-64 w-64 rounded-full bg-[#1B4668]/70 blur-3xl" />
+                            <div className="relative mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#102B45] p-4 shadow-2xl sm:p-6">
+                                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                                    <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#D98A16]" /><span className="h-2.5 w-2.5 rounded-full bg-white/25" /><span className="h-2.5 w-2.5 rounded-full bg-white/25" /></div>
+                                    <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold text-slate-200">{copy.dashboard}</span>
+                                </div>
+                                <div className="mt-5 grid grid-cols-3 gap-3">
+                                    <LandingMetric label={copy.revenue} value="18,960" />
+                                    <LandingMetric label={copy.profit} value="6,420" />
+                                    <LandingMetric label={copy.orders} value="14" emphasis />
+                                </div>
+                                <div className="mt-4 rounded-xl border border-white/10 bg-[#071725] p-4">
+                                    <div className="flex items-end gap-2">
+                                        {[34, 48, 42, 68, 54, 85, 66, 98].map((height, index) => <span key={index} style={{ height: `${height}px` }} className={index === 7 ? "flex-1 rounded-t bg-[#D98A16]" : "flex-1 rounded-t bg-white/20"} />)}
+                                    </div>
+                                    <div className="mt-3 flex justify-between text-[10px] text-slate-500"><span>01</span><span>08</span><span>15</span><span>22</span><span>30</span></div>
+                                </div>
+                                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                                    <div className="rounded-xl bg-white/5 p-3"><p className="text-[11px] font-bold text-slate-300">{copy.recentOrders}</p><p className="mt-3 text-xs text-[#F6C36E]">{copy.orderNumber} · {copy.orderStatus}</p><p className="mt-2 text-xs text-slate-400">{copy.orderNumberTwo} · {copy.paymentStatus}</p></div>
+                                    <div className="rounded-xl bg-[#D98A16] p-3 text-[#0B1F33]"><p className="text-[11px] font-black">{copy.connected}</p><p className="mt-3 text-xs font-bold">Darb Assabil</p><p className="mt-2 text-xs font-bold">Ezone Pay · ERPNext</p></div>
+                                </div>
+                            </div>
+                            <div className="absolute bottom-6 end-6 rounded-xl border border-white/15 bg-[#071725]/95 px-4 py-3 text-xs font-bold text-[#F6C36E] shadow-xl">● {isArabic ? "كل أدواتك في مساحة واحدة" : "Every tool in one workspace"}</div>
+                        </div>
+                    </div>
+
+                    <div className="mt-20 grid overflow-hidden rounded-[1.65rem] border border-[#0B1F33]/10 bg-[#0B1F33]/10 sm:grid-cols-2 lg:grid-cols-4">
+                        {features.map(({ title, description, icon: Icon }, index) => <article key={title} className="group min-h-64 bg-[#F7F5F1] p-7 transition duration-300 hover:bg-white"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#0B1F33]/10 bg-white text-[#D98A16] transition group-hover:bg-[#0B1F33]"><Icon size={21} /></span><p className="mt-8 text-xs font-black text-[#D98A16]">0{index + 1}</p><h3 className="mt-2 text-base font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{description}</p></article>)}
+                    </div>
+                </div>
+            </section>
 
             <section id="how-it-works" className="scroll-mt-5 border-y border-[#0B1F33]/10 bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"><div className="mx-auto max-w-7xl"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#D98A16]">{copy.workflowEyebrow}</p><h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{copy.workflowTitle}</h2></div><div className="mt-12 grid gap-5 md:grid-cols-4">{copy.steps.map(([number, title, description], index) => <article key={number} className="relative border-t-4 border-[#0B1F33] bg-[#FAFAF7] p-6"><span className="text-4xl font-black text-[#D98A16]">{number}</span><h3 className="mt-8 text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>{index < copy.steps.length - 1 && <ArrowRight size={18} className="absolute -end-3 top-10 hidden bg-white text-[#D98A16] rtl:rotate-180 md:block" />}</article>)}</div></div></section>
 
@@ -258,6 +303,10 @@ export default function LandingPage() {
 
 function DashboardMetric({ label, value, amber = false }: { label: string; value: string; amber?: boolean }) {
     return <div className="rounded-lg bg-[#EEF3F7] p-3"><p className="text-[10px] font-medium leading-4 text-slate-500">{label}</p><p className={`mt-2 text-xl font-black ${amber ? "text-[#D98A16]" : "text-[#0B1F33]"}`}>{value}</p></div>;
+}
+
+function LandingMetric({ label, value, emphasis = false }: { label: string; value: string; emphasis?: boolean }) {
+    return <div className={`rounded-xl border p-3 ${emphasis ? "border-[#D98A16]/50 bg-[#D98A16]/10" : "border-white/10 bg-white/5"}`}><p className="text-[10px] leading-4 text-slate-400">{label}</p><p className={`mt-2 text-lg font-black ${emphasis ? "text-[#F6C36E]" : "text-white"}`}>{value}</p></div>;
 }
 
 function OrderRow({ order, status }: { order: string; status: string }) {
