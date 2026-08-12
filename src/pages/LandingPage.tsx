@@ -32,7 +32,6 @@ export default function LandingPage() {
         nav: ["المزايا", "كيف تعمل", "التكاملات"],
         signIn: "تسجيل الدخول",
         startFree: "ابدأ مجاناً",
-        heroEyebrow: "نظام تشغيل متكامل للمتاجر الإلكترونية",
         heroLead: "ابنِ متجرك.",
         heroAccent: "وشغّل تجارتك بوضوح.",
         heroDescription: "من واجهة المتجر إلى المنتجات والطلبات والشحن والمدفوعات، يمنحك SmartMasar مساحة عمل واحدة لإدارة عملياتك اليومية بثقة.",
@@ -85,7 +84,6 @@ export default function LandingPage() {
         nav: ["Features", "How it works", "Integrations"],
         signIn: "Sign in",
         startFree: "Start free",
-        heroEyebrow: "The connected operating system for online stores",
         heroLead: "Build your store.",
         heroAccent: "Run commerce with clarity.",
         heroDescription: "From storefront to products, orders, shipping, and payments, SmartMasar gives you one workspace to run daily operations with confidence.",
@@ -167,7 +165,6 @@ export default function LandingPage() {
                 <div aria-hidden="true" className="absolute -end-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#24506f]/60 blur-[100px]" />
                 <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:py-24">
                     <div dir={isArabic ? "rtl" : "ltr"} className="max-w-xl text-start">
-                        <p className="inline-flex items-center gap-2 rounded-full border border-[#F6C36E]/35 bg-white/5 px-3 py-1.5 text-xs font-bold text-[#F6C36E]"><Store size={14} />{copy.heroEyebrow}</p>
                         <h1 className="mt-6 text-4xl font-black leading-[1.03] tracking-[-0.05em] text-white sm:text-5xl xl:text-7xl">
                             <span className="block">{copy.heroLead}</span>
                             <span className="block text-[#F6C36E]">{copy.heroAccent}</span>
