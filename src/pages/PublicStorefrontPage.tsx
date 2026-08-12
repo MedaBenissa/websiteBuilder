@@ -23,6 +23,7 @@ import {
 
 import {
     getPublicStorefront,
+    getPublicStorefrontByDomain,
     type PublicStorefrontResponse,
 } from "../services/storefrontApi";
 
@@ -40,10 +41,10 @@ import type {
 function resolvePage(
     pathname: string,
     merchantSlug: string,
+    customDomain: boolean,
 ): StorefrontPreviewPage {
-    const prefix = `/store/${merchantSlug}`;
-    const path = pathname
-        .slice(prefix.length)
+    const prefix = customDomain ? "" : `/store/${merchantSlug}`;
+    const path = (customDomain ? pathname : pathname.slice(prefix.length))
         .replace(/\/$/, "");
 
     if (!path) {
@@ -84,8 +85,11 @@ function resolvePage(
 function resolveProductSlug(
     pathname: string,
     merchantSlug: string,
+    customDomain: boolean,
 ): string | null {
-    const prefix = `/store/${merchantSlug}/products/`;
+    const prefix = customDomain
+        ? "/products/"
+        : `/store/${merchantSlug}/products/`;
 
     if (!pathname.startsWith(prefix)) {
         return null;
@@ -133,7 +137,11 @@ function publicStoreErrorMessage(
         : "Could not load this store.";
 }
 
-export default function PublicStorefrontPage() {
+export default function PublicStorefrontPage({
+    customHostname,
+}: {
+    customHostname?: string;
+}) {
     const {
         merchantSlug = "",
     } = useParams<{
@@ -159,7 +167,7 @@ export default function PublicStorefrontPage() {
 
     const loadStore = useCallback(
         async () => {
-            if (!merchantSlug) {
+            if (!merchantSlug && !customHostname) {
                 setLoading(false);
                 setError(
                     "The store URL is missing its merchant slug.",
@@ -171,10 +179,9 @@ export default function PublicStorefrontPage() {
             setError(null);
 
             try {
-                const result =
-                    await getPublicStorefront(
-                        merchantSlug,
-                    );
+                const result = customHostname
+                    ? await getPublicStorefrontByDomain(customHostname)
+                    : await getPublicStorefront(merchantSlug);
 
                 setResponse(result);
             } catch (exception) {
@@ -188,7 +195,7 @@ export default function PublicStorefrontPage() {
                 setLoading(false);
             }
         },
-        [merchantSlug],
+        [customHostname, merchantSlug],
     );
 
     useEffect(() => {
@@ -199,12 +206,14 @@ export default function PublicStorefrontPage() {
     const currentPage = resolvePage(
         location.pathname,
         merchantSlug,
+        Boolean(customHostname),
     );
 
     const selectedProductSlug =
         resolveProductSlug(
             location.pathname,
             merchantSlug,
+            Boolean(customHostname),
         );
 
     const site = useMemo(() => {
@@ -235,13 +244,13 @@ export default function PublicStorefrontPage() {
                 ? path
                 : `/${path}`;
 
-        navigate(
-            `/store/${merchantSlug}${
+        navigate(customHostname
+            ? normalized
+            : `/store/${merchantSlug}${
                 normalized === "/"
                     ? ""
                     : normalized
-            }`,
-        );
+            }`);
 
         window.scrollTo({
             top: 0,
@@ -273,7 +282,9 @@ export default function PublicStorefrontPage() {
                     </p>
 
                     <p className="mt-4 break-all rounded-xl bg-slate-950 px-3 py-2 font-mono text-xs text-slate-500">
-                        GET /api/public/storefronts/{merchantSlug}
+                        {customHostname
+                            ? "GET /api/public/storefronts/by-domain"
+                            : "GET /api/public/storefronts/{merchantSlug}"}
                     </p>
 
                     <button

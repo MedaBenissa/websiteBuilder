@@ -359,13 +359,31 @@ function HomeRedirect() {
     );
 }
 
+const PLATFORM_HOSTNAMES = new Set([
+    "smartmasar.net",
+    "www.smartmasar.net",
+    "app.smartmasar.net",
+    "localhost",
+    "127.0.0.1",
+    "::1",
+]);
+
+function isCustomStorefrontHostname(hostname: string): boolean {
+    return !PLATFORM_HOSTNAMES.has(hostname)
+        && !hostname.endsWith(".pages.dev");
+}
+
 /*
- * Keep the marketing site and the authenticated platform on distinct public
- * hostnames while serving one efficiently cached Pages build. Preview and
- * local hosts intentionally keep the landing page at `/`.
+ * Keep the marketing site and authenticated platform on distinct hostnames.
+ * A customer-owned hostname is deliberately isolated from Clerk and platform
+ * routes: it can only render the public storefront resolved by the backend.
  */
 function RootRoute() {
     const hostname = window.location.hostname.toLowerCase();
+
+    if (isCustomStorefrontHostname(hostname)) {
+        return <PublicStorefrontPage customHostname={hostname} />;
+    }
 
     if (hostname === "app.smartmasar.net") {
         return <HomeRedirect />;
@@ -377,6 +395,18 @@ function RootRoute() {
 function RootLayout() {
     const navigate = useNavigate();
     const { locale } = useI18n();
+    const hostname = window.location.hostname.toLowerCase();
+
+    if (isCustomStorefrontHostname(hostname)) {
+        return (
+            <Routes>
+                <Route
+                    path="*"
+                    element={<PublicStorefrontPage customHostname={hostname} />}
+                />
+            </Routes>
+        );
+    }
 
     return (
         <ClerkProvider

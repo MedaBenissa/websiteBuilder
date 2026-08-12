@@ -1130,13 +1130,11 @@ const publicStorefrontRequests =
 const PUBLIC_STOREFRONT_DEDUPE_MS = 500;
 
 async function loadPublicStorefront(
-    normalizedSlug: string,
+    path: string,
 ): Promise<PublicStorefrontResponse> {
     const response =
         await publicRequest<unknown>(
-            `/api/public/storefronts/${encodeURIComponent(
-                normalizedSlug,
-            )}`,
+            path,
             {
                 method: "GET",
                 cache: "no-store",
@@ -1205,7 +1203,7 @@ export function getPublicStorefront(
     }
 
     const request = loadPublicStorefront(
-        normalizedSlug,
+        `/api/public/storefronts/${encodeURIComponent(normalizedSlug)}`,
     );
 
     const entry: PublicStorefrontRequestEntry = {
@@ -1229,6 +1227,41 @@ export function getPublicStorefront(
             publicStorefrontRequests.delete(
                 normalizedSlug,
             );
+        }
+    }, PUBLIC_STOREFRONT_DEDUPE_MS);
+
+    return request;
+}
+
+/**
+ * A custom hostname is resolved by the backend only after its certificate and
+ * ownership verification have made it Active. The browser hostname is merely
+ * an identifier here; it never grants access to an unpublished storefront.
+ */
+export function getPublicStorefrontByDomain(
+    hostname: string,
+): Promise<PublicStorefrontResponse> {
+    const normalizedHostname = hostname.trim().toLowerCase();
+    const cacheKey = `domain:${normalizedHostname}`;
+    const existing = publicStorefrontRequests.get(cacheKey);
+
+    if (existing && existing.expiresAt > Date.now()) {
+        return existing.promise;
+    }
+
+    const request = loadPublicStorefront(
+        `/api/public/storefronts/by-domain?hostname=${encodeURIComponent(normalizedHostname)}`,
+    );
+
+    const entry: PublicStorefrontRequestEntry = {
+        promise: request,
+        expiresAt: Date.now() + PUBLIC_STOREFRONT_DEDUPE_MS,
+    };
+
+    publicStorefrontRequests.set(cacheKey, entry);
+    window.setTimeout(() => {
+        if (publicStorefrontRequests.get(cacheKey) === entry) {
+            publicStorefrontRequests.delete(cacheKey);
         }
     }, PUBLIC_STOREFRONT_DEDUPE_MS);
 
