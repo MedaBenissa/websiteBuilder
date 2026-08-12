@@ -21,6 +21,7 @@ import {
     PanelBottom,
     PanelTop,
     RotateCcw,
+    RefreshCw,
     Save,
     ShoppingBag,
     Sparkles,
@@ -63,6 +64,7 @@ import {
     getStorefrontEditor,
     getStorefrontPreview,
     publishStorefront,
+    refreshStorefrontCustomDomain,
     removeStorefrontCustomDomain,
     restartStorefrontSetup,
     requestStorefrontCustomDomain,
@@ -535,7 +537,7 @@ export default function StorefrontCustomizePage() {
         activeMerchant?.slug ?? "store";
 
     const defaultStorefrontUrl =
-        (domainOverview?.defaultStorefrontUrl || "https://{slug}.smartmasar.net")
+        (domainOverview?.defaultStorefrontUrl || "https://smartmasar.net/store/{slug}")
             .replace("{slug}", merchantSlug);
 
     async function addCustomDomain() {
@@ -547,7 +549,7 @@ export default function StorefrontCustomizePage() {
         setError(null);
 
         try {
-            await requestStorefrontCustomDomain(
+            const domain = await requestStorefrontCustomDomain(
                 getToken,
                 merchantId,
                 customDomainInput,
@@ -558,9 +560,9 @@ export default function StorefrontCustomizePage() {
             );
             setDomainOverview(refreshed);
             setCustomDomainInput("");
-            setNotice(
-                "Custom domain saved. DNS verification will be available when production domain hosting is enabled.",
-            );
+            setNotice(domain.verificationTarget
+                ? t("Custom domain added. Add the required CNAME shown below, then check verification.")
+                : t("Custom domain saved."));
         } catch (exception) {
             setError(
                 errorMessage(
@@ -568,6 +570,24 @@ export default function StorefrontCustomizePage() {
                     "Could not save the custom domain.",
                 ),
             );
+        } finally {
+            setDomainBusy(false);
+        }
+    }
+
+    async function refreshCustomDomain(domainId: number) {
+        if (merchantId === null) return;
+        setDomainBusy(true);
+        setError(null);
+        try {
+            const domain = await refreshStorefrontCustomDomain(getToken, merchantId, domainId);
+            const refreshed = await getStorefrontCustomDomains(getToken, merchantId);
+            setDomainOverview(refreshed);
+            setNotice(t(domain.status === "Active"
+                ? "Custom domain is connected and ready."
+                : "DNS is still being verified. Confirm your CNAME and try again shortly."));
+        } catch (exception) {
+            setError(errorMessage(exception, t("Could not check the custom domain.")));
         } finally {
             setDomainBusy(false);
         }
@@ -1186,8 +1206,24 @@ export default function StorefrontCustomizePage() {
                         <div className="store-editor-domains__list">
                             {domainOverview.domains.map((domain) => (
                                 <div key={domain.id} className="store-editor-domains__item">
-                                    <div><strong dir="ltr">{domain.hostname}</strong><span className={`store-editor-domain-status store-editor-domain-status--${domain.status}`}>{t(domain.status === "Active" ? "Connected" : domain.status === "PendingVerification" ? "Awaiting DNS verification" : domain.status === "Failed" ? "Needs attention" : "Saved for setup")}</span></div>
-                                    <button type="button" disabled={domainBusy} onClick={() => void deleteCustomDomain(domain.id)}>{t("Remove")}</button>
+                                    <div>
+                                        <strong dir="ltr">{domain.hostname}</strong>
+                                        <span className={`store-editor-domain-status store-editor-domain-status--${domain.status}`}>{t(domain.status === "Active" ? "Connected" : domain.status === "PendingVerification" ? "Awaiting DNS verification" : domain.status === "Failed" ? "Needs attention" : "Saved for setup")}</span>
+                                        {domain.status !== "Active" && domain.verificationTarget && (
+                                            <p className="store-editor-domains__dns-instruction">
+                                                {t("Add a CNAME record for")} <b dir="ltr">{domain.hostname}</b> {t("pointing to")} <b dir="ltr">{domain.verificationTarget}</b>.
+                                            </p>
+                                        )}
+                                    </div>
+                                    <div className="store-editor-domains__actions">
+                                        {domain.status !== "Active" && (
+                                            <button type="button" disabled={domainBusy} onClick={() => void refreshCustomDomain(domain.id)}>
+                                                <RefreshCw size={14} className={domainBusy ? "animate-spin" : ""} />
+                                                {t("Check verification")}
+                                            </button>
+                                        )}
+                                        <button type="button" disabled={domainBusy} onClick={() => void deleteCustomDomain(domain.id)}>{t("Remove")}</button>
+                                    </div>
                                 </div>
                             ))}
                         </div>

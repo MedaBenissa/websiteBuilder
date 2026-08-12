@@ -199,7 +199,7 @@
 .store-editor-domains__intro,
 .store-editor-domains__default,
 .store-editor-domains__form,
-.store-editor-domains__item > div {
+.store-editor-domains__actions {
     display: flex;
     min-width: 0;
     align-items: center;
@@ -282,7 +282,7 @@
 }
 
 .store-editor-domains__form button,
-.store-editor-domains__item > button {
+.store-editor-domains__actions button {
     display: inline-flex;
     height: 36px;
     flex: 0 0 auto;
@@ -300,7 +300,7 @@
 }
 
 .store-editor-domains__form button:disabled,
-.store-editor-domains__item > button:disabled {
+.store-editor-domains__actions button:disabled {
     cursor: not-allowed;
     opacity: 0.5;
 }
@@ -335,6 +335,32 @@
     background: rgb(2 6 23 / 0.28);
 }
 
+.store-editor-domains__item > div:first-child {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.store-editor-domains__item > div:first-child > strong,
+.store-editor-domains__item > div:first-child > .store-editor-domain-status {
+    width: fit-content;
+}
+
+.store-editor-domains__dns-instruction {
+    max-width: 680px;
+    color: rgb(186 230 253) !important;
+}
+
+.store-editor-domains__dns-instruction b {
+    color: rgb(241 245 249);
+    font-weight: 700;
+}
+
+.store-editor-domains__actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
 .store-editor-domain-status {
     display: inline-flex;
     border-radius: 999px;
@@ -347,7 +373,8 @@
 
 .store-editor-domain-status--Active { background: rgb(6 78 59 / 0.5); color: rgb(110 231 183) !important; }
 .store-editor-domain-status--PendingVerification { background: rgb(120 53 15 / 0.35); color: rgb(253 230 138) !important; }
-.store-editor-domains__item > button { height: 28px; border-color: rgb(244 63 94 / 0.3); background: transparent; color: rgb(253 164 175); }
+.store-editor-domains__actions button { height: 28px; }
+.store-editor-domains__actions button:last-child { border-color: rgb(244 63 94 / 0.3); background: transparent; color: rgb(253 164 175); }
 
 @media (max-width: 940px) {
     .store-editor-domains {

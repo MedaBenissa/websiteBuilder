@@ -1111,6 +1111,29 @@ export async function removeStorefrontCustomDomain(
     storefrontDomainCache.delete(merchantId);
 }
 
+/** Rechecks the domain with Cloudflare; this never trusts browser DNS alone. */
+export async function refreshStorefrontCustomDomain(
+    getToken: GetTokenFunction,
+    merchantId: number,
+    domainId: number,
+): Promise<StorefrontCustomDomain> {
+    const response = await authenticatedRequest<unknown>(
+        getToken,
+        storefrontPath(merchantId, `/domains/${domainId}/refresh`),
+        { method: "POST" },
+    );
+    const overview = validateCustomDomainOverview({
+        defaultStorefrontUrl: "",
+        providerConfigured: false,
+        domains: [response],
+    });
+    storefrontDomainCache.delete(merchantId);
+    if (!overview.domains[0]) {
+        throw new Error("The custom domain response is invalid.");
+    }
+    return overview.domains[0];
+}
+
 const storefrontDomainCache = new Map<number, { promise: Promise<StorefrontCustomDomainOverview>; expiresAt: number }>();
 
 
