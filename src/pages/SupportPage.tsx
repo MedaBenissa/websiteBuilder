@@ -57,6 +57,14 @@ export default function SupportPage() {
                         </div>
                         <a href={`mailto:${supportEmail}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-bold text-white transition hover:bg-violet-500"><Mail size={17} />{text("Contact support", "تواصل مع الدعم")}</a>
                     </div>
+                    <a
+                        href={`mailto:${supportEmail}`}
+                        dir="ltr"
+                        className="mt-5 inline-flex items-center gap-2 rounded-lg border border-violet-300/25 bg-slate-950/35 px-3 py-2 text-sm font-semibold text-violet-100 transition hover:border-violet-300/55 hover:text-white"
+                    >
+                        <Mail size={15} aria-hidden="true" />
+                        {supportEmail}
+                    </a>
                 </section>
 
                 <section className="grid gap-4 md:grid-cols-2">
