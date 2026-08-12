@@ -2,15 +2,12 @@ import {
     ArrowRight,
     BarChart3,
     Check,
-    ChevronDown,
-    ClipboardList,
-    CreditCard,
-    Landmark,
+    Globe2,
+    Mail,
     Package,
     ShieldCheck,
     Store,
     Truck,
-    Users,
     type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -24,7 +21,7 @@ type Feature = {
     icon: LucideIcon;
 };
 
-const featureIcons = [BarChart3, Package, ClipboardList, Truck, CreditCard, Landmark, Store, Users];
+const featureIcons = [BarChart3, Package, Truck];
 
 export default function LandingPage() {
     const { locale } = useI18n();
@@ -32,150 +29,111 @@ export default function LandingPage() {
 
     const copy = isArabic ? {
         brandLine: "المسار الذكي لتجارتك",
-        nav: ["المنصة", "الطريقة", "المالية", "الأسعار"],
+        nav: ["المزايا", "كيف تعمل", "التكاملات"],
         signIn: "تسجيل الدخول",
-        startFree: "ابدأ مجاناً لمدة شهرين",
+        startFree: "ابدأ مجاناً",
         heroEyebrow: "نظام تشغيل متكامل للمتاجر الإلكترونية",
-        heroTitle: "أدِر متجرك بالكامل من منصة واحدة.",
-        heroDescription: "أنشئ واجهة متجرك، وأدِر المنتجات والطلبات والعملاء والشحن والمالية من مساحة عمل واحدة مصممة للتاجر الجاد.",
-        noCard: "شهران مجاناً · لا رسوم · لا تحتاج إلى بطاقة أو وسيلة دفع للبدء",
-        viewPlatform: "استكشف المنصة",
-        dashboard: "لوحة العمليات",
-        today: "اليوم",
-        revenue: "إيرادات هذا الشهر",
-        profit: "صافي الربح",
-        orders: "طلبات تحتاج متابعة",
-        lowStock: "تنبيه مخزون",
-        recentOrders: "أحدث الطلبات",
-        orderNumber: "طلب #000128",
-        orderStatus: "جاهز للشحن",
-        orderNumberTwo: "طلب #000127",
-        paymentStatus: "تم الدفع عبر Ezone Pay",
-        sales: "أداء المبيعات",
-        connected: "العمليات متصلة",
-        trust: ["كل عملية في مكان واحد", "تكاملات محلية تناسب عملك", "بيانات واضحة لقرارات أفضل"],
-        platformEyebrow: "منصة متكاملة لعمليات المتجر",
-        platformTitle: "ما يحتاجه متجرك للعمل بثبات.",
-        platformDescription: "تتصل الأدوات اليومية ببعضها حتى يتفرغ فريقك للبيع وخدمة العملاء، بدلاً من متابعة الملفات والأدوات المتفرقة.",
+        heroLead: "ابنِ متجرك.",
+        heroAccent: "وشغّل تجارتك بوضوح.",
+        heroDescription: "من واجهة المتجر إلى المنتجات والطلبات والشحن والمدفوعات، يمنحك SmartMasar مساحة عمل واحدة لإدارة عملياتك اليومية بثقة.",
+        explore: "استكشف المنصة",
+        trust: [
+            ["شهران مجاناً", "ابدأ من دون بطاقة"],
+            ["إعداد منظم", "خطوات واضحة للانطلاق"],
+            ["دعم محلي", "لعملك وعملائك"],
+        ],
+        connectionLabel: "مصمم لعمليات التجارة المتصلة",
+        connectionCopy: "إدارة المتجر، الدفع، الشحن، والمالية في سير عمل واحد",
+        featuresEyebrow: "أدوات عملية، مترابطة",
+        featuresTitle: "كل ما تحتاجه لتبيع وتُشغّل وتنمو.",
         features: [
-            ["لوحة تحليلات مباشرة", "تابع الإيرادات والأرباح والطلبات والمؤشرات اليومية من نظرة واحدة."],
-            ["إدارة المنتجات والمخزون", "تحكم بالكتالوج والأسعار والمخزون والصور والتفاصيل من مكان واحد."],
-            ["إدارة الطلبات", "تابع كل طلب من إنشائه حتى تسليمه، مع حالة واضحة لكل خطوة."],
-            ["شحن متصل", "اربط درب السبيل وجهّز الشحنات وتابع التنفيذ من داخل سير عمل الطلب."],
-            ["خيارات دفع متصلة", "أضف مزودي الدفع الذين تختارهم، واعرض خيارات التحويل المصرفي بوضوح لعملائك."],
-            ["نظام مالي مدعوم بـ ERPNext", "اربط المبيعات والتكاليف والسجلات المالية بسير عمل أكثر انتظاماً."],
-            ["منشئ متجر بدون كود", "أنشئ وانشر واجهة متجر احترافية تعكس علامتك التجارية، بدون تطوير منفصل."],
-            ["إدارة العملاء", "اجمع بيانات العملاء وسجل طلباتهم في قاعدة واحدة تساعدك على خدمتهم بشكل أفضل."],
+            ["رؤية فورية للأداء", "تابع الإيرادات والطلبات والمخزون والإشعارات التي تحتاج انتباهك من لوحة واحدة."],
+            ["إدارة الطلبات بوضوح", "انتقل بالطلب من الشراء إلى التأكيد والتسليم مع حالات واضحة لكل خطوة."],
+            ["شحن ودفع متصلان", "اربط الخدمات التي تحتاجها، وابقَ على اطلاع بسير كل عملية من المنصة."],
         ],
-        workflowEyebrow: "سير عمل واضح من البداية",
-        workflowTitle: "من التسجيل إلى التشغيل اليومي في أربع خطوات.",
-        steps: [
-            ["01", "أنشئ حسابك", "ابدأ التجربة المجانية خلال دقائق، من دون بطاقة أو التزام مسبق."],
-            ["02", "ابنِ متجرك", "أضف هويتك ومنتجاتك وأسعارك وصورك، ثم جهّز واجهة البيع."],
-            ["03", "اربط عملياتك", "فعّل الشحن وخيارات الدفع والتكاملات المناسبة لطريقة عملك."],
-            ["04", "أدِر كل شيء", "تابع الطلبات والعملاء والبيانات المالية من لوحة تشغيل واحدة."],
+        valueEyebrow: "التجارة تعمل كمنظومة واحدة",
+        valueTitle: "ركّز على البيع. ودع العمليات تكون منظمة.",
+        valueDescription: "SmartMasar يربط الأدوات اليومية التي يعتمد عليها متجرك حتى لا تضطر إلى التنقل بين ملفات ومحادثات وأنظمة متفرقة.",
+        valuePoints: [
+            "واجهة متجر جاهزة تعكس علامتك التجارية",
+            "كتالوج ومخزون وطلبات في مكان واحد",
+            "تكاملات محلية تساعدك على التنفيذ بثبات",
         ],
-        financeEyebrow: "ميزة تمنحك رؤية أعمق",
-        financeTitle: "اعرف الصورة المالية الكاملة، لا مجرد تفاصيل الطلبات.",
-        financeDescription: "تكامل ERPNext يربط نشاط متجرك اليومي بسير عملك المالي، ليمنحك رؤية أوضح للمبيعات والتكاليف والأرباح مع نمو تجارتك.",
-        financePoints: ["رؤية أوضح للإيرادات والأرباح بجانب نشاط المتجر", "تنظيم أفضل بين العمليات اليومية والسجلات المالية", "أساس مالي منظم يدعم توسع تجارتك"],
-        financeFlow: ["الطلبات", "المبيعات", "التكاليف", "الأرباح", "ERPNext"],
-        pricingEyebrow: "ابدأ بلا مخاطرة",
-        pricingTitle: "شهران كاملان لتبني وتشغّل متجرك مجاناً.",
-        pricingDescription: "اختبر المنصة، أنشئ متجرك، واربط عملياتك قبل أي رسوم اشتراك.",
-        pricingPoints: ["لا توجد رسوم خلال أول شهرين", "لا تحتاج إلى بطاقة أو وسيلة دفع", "وصول كامل إلى أدوات تشغيل متجرك"],
-        pricingCta: "ابدأ تجربتك المجانية",
-        faqEyebrow: "أسئلة شائعة",
-        faqTitle: "إجابات واضحة قبل أن تبدأ.",
-        faqs: [
-            ["هل أحتاج إلى مطور لإنشاء متجري؟", "لا. يمكنك إنشاء واجهة متجرك وإضافة المنتجات ونشرها من المنصة بدون كتابة كود."],
-            ["هل أحتاج إلى بطاقة أو دفع للاشتراك؟", "لا. تبدأ بشهرين مجانيين بالكامل ولا تحتاج إلى بطاقة أو وسيلة دفع للبدء."],
-            ["هل يمكنني بيع منتجات مادية ورقمية؟", "نعم. يمكنك إدارة المنتجات المادية والرقمية ضمن كتالوج وطلبات متجر واحد."],
-            ["هل تعالج سمارت مسار مدفوعات العملاء؟", "لا. المدفوعات تتم عبر مزود الدفع الذي تربطه أو بالتحويل المصرفي المباشر بين العميل والتاجر. سمارت مسار يعرض الحالة ويساعدك على إدارة العملية."],
+        valueCta: "ابدأ بناء متجرك",
+        mockupKicker: "ملخص اليوم",
+        mockupRevenue: "إيرادات اليوم",
+        mockupOrders: "طلبات جديدة",
+        mockupStock: "تنبيهات المخزون",
+        mockupStatus: "كل العمليات متصلة",
+        testimonialEyebrow: "نماذج توضيحية لتجربة التاجر",
+        testimonialTitle: "مصمم ليجعل يوم التاجر أوضح.",
+        testimonials: [
+            ["سارة علي", "متجر أزياء", "أصبح عندي مكان واحد أراجع منه المنتجات والطلبات بدل أن تتوزع بين أكثر من أداة."],
+            ["محمود مفتاح", "متجر إلكترونيات", "تسلسل حالة الطلب واضح لفريقي، وهذا جعل متابعة العملاء أسرع بكثير."],
+            ["ريم الزوي", "منتجات رقمية", "تجهيز المتجر وإدارة المنتجات بسيطان، وأصبحت أرى ما يحتاجه المتجر فوراً."],
         ],
-        finalTitle: "ابدأ تشغيل متجرك بوضوح أكبر.",
-        finalDescription: "اجمع واجهة المتجر والعمليات اليومية والبيانات التي تحتاجها في مكان واحد.",
-        footerDescription: "منصة تشغيل متكاملة للتجار الذين يريدون إدارة أوضح ونمواً منظماً.",
-        footerGroups: [
-            ["المنصة", "المزايا", "منشئ المتجر", "التكاملات"],
-            ["الدعم", "مركز المساعدة", "تواصل معنا", "الإبلاغ عن مشكلة"],
-            ["الشركة", "الخصوصية", "الشروط", "تسجيل الدخول"],
+        contact: [
+            ["تواصل مع الدعم", "support@smartmasar.net"],
+            ["زر موقعنا", "smartmasar.net"],
+            ["ابدأ بلا التزام", "شهران مجاناً"],
         ],
-        copyright: "© سمارت مسار. جميع الحقوق محفوظة.",
+        ctaTitle: "شغّل متجرك من مكان واحد.",
+        ctaDescription: "أنشئ حسابك، جهّز متجرك، وابدأ تجربة SmartMasar المجانية لمدة شهرين.",
+        footer: "© SmartMasar. جميع الحقوق محفوظة.",
     } : {
         brandLine: "The smarter path for commerce",
-        nav: ["Platform", "How it works", "Finance", "Pricing"],
+        nav: ["Features", "How it works", "Integrations"],
         signIn: "Sign in",
-        startFree: "Start 2 months free",
-        heroEyebrow: "The all-in-one operating system for online stores",
-        heroTitle: "Run your entire store from one platform.",
-        heroDescription: "Build your storefront and manage products, orders, customers, shipping, and finance from one workspace built for serious merchants.",
-        noCard: "2 months free · No charges · No card or payment method required",
-        viewPlatform: "Explore the platform",
-        dashboard: "Operations dashboard",
-        today: "Today",
-        revenue: "Revenue this month",
-        profit: "Net profit",
-        orders: "Orders need attention",
-        lowStock: "Low-stock alert",
-        recentOrders: "Recent orders",
-        orderNumber: "Order #000128",
-        orderStatus: "Ready to ship",
-        orderNumberTwo: "Order #000127",
-        paymentStatus: "Paid through Ezone Pay",
-        sales: "Sales performance",
-        connected: "Operations connected",
-        trust: ["One place for daily operations", "Local integrations that fit your business", "Clear data for better decisions"],
-        platformEyebrow: "One system for store operations",
-        platformTitle: "What your store needs to run with confidence.",
-        platformDescription: "Your day-to-day tools stay connected, so your team can spend more time selling and serving customers—not chasing disconnected files and systems.",
+        startFree: "Start free",
+        heroEyebrow: "The connected operating system for online stores",
+        heroLead: "Build your store.",
+        heroAccent: "Run commerce with clarity.",
+        heroDescription: "From storefront to products, orders, shipping, and payments, SmartMasar gives you one workspace to run daily operations with confidence.",
+        explore: "Explore the platform",
+        trust: [
+            ["2 months free", "Start with no card"],
+            ["Structured setup", "Clear steps to launch"],
+            ["Local support", "For your business and customers"],
+        ],
+        connectionLabel: "Built for connected commerce operations",
+        connectionCopy: "Store management, payments, shipping, and finance in one operational flow",
+        featuresEyebrow: "Practical tools that work together",
+        featuresTitle: "Everything you need to sell, operate, and grow.",
         features: [
-            ["Live analytics dashboard", "See revenue, profit, orders, and the metrics that matter to your day in one view."],
-            ["Product and inventory management", "Control your catalog, pricing, stock, media, and product details from one place."],
-            ["Order management", "Follow every order from creation to delivery with a clear status at every step."],
-            ["Connected shipping", "Connect Darb Assabil, prepare shipments, and manage fulfillment inside your order workflow."],
-            ["Connected payment options", "Offer the payment providers you choose and present direct bank-transfer details clearly to customers."],
-            ["Finance, powered by ERPNext", "Connect sales, costs, and financial records in a more structured operational workflow."],
-            ["No-code store builder", "Build and publish a professional storefront that reflects your brand—without separate development."],
-            ["Customer management", "Keep customer details and order history together, so you can serve every relationship better."],
+            ["Live performance visibility", "Track revenue, orders, inventory, and the notifications that need attention from one dashboard."],
+            ["Clear order management", "Move an order from purchase to confirmation and delivery with a visible state at every step."],
+            ["Connected shipping and payments", "Connect the services you need and keep every operation visible from one platform."],
         ],
-        workflowEyebrow: "A clear path from setup to operations",
-        workflowTitle: "From sign-up to daily operations in four steps.",
-        steps: [
-            ["01", "Create your account", "Start your free trial in minutes, with no card and no upfront commitment."],
-            ["02", "Build your store", "Add your identity, products, prices, and imagery, then prepare your storefront."],
-            ["03", "Connect your operations", "Enable the shipping, payment, and workflow integrations that fit your business."],
-            ["04", "Manage everything", "Track orders, customers, and financial activity from one operational dashboard."],
+        valueEyebrow: "Commerce works better as one system",
+        valueTitle: "Focus on selling. Keep operations organized.",
+        valueDescription: "SmartMasar connects the daily tools your store depends on, so you do not have to jump between files, conversations, and disconnected systems.",
+        valuePoints: [
+            "A ready storefront that reflects your brand",
+            "Catalog, inventory, and orders in one place",
+            "Local integrations that help you execute reliably",
         ],
-        financeEyebrow: "A differentiator for growing merchants",
-        financeTitle: "See the financial picture, not only individual orders.",
-        financeDescription: "ERPNext integration connects your store’s daily activity with your financial workflow, giving you a clearer view of sales, costs, and profit as your business grows.",
-        financePoints: ["Revenue and profit visibility beside live store activity", "A more organized handoff between daily operations and financial records", "A structured financial foundation for a growing business"],
-        financeFlow: ["Orders", "Sales", "Costs", "Profit", "ERPNext"],
-        pricingEyebrow: "Start without upfront risk",
-        pricingTitle: "Two full months to build and run your store—free.",
-        pricingDescription: "Try the platform, create your storefront, and connect your operations before any subscription charge begins.",
-        pricingPoints: ["No charges for the first 2 months", "No card or payment method required", "Full access to your store operations tools"],
-        pricingCta: "Start your free trial",
-        faqEyebrow: "Frequently asked questions",
-        faqTitle: "Clear answers before you start.",
-        faqs: [
-            ["Do I need a developer to build my store?", "No. You can create your storefront, add products, and publish it from the platform without writing code."],
-            ["Do I need a card or payment to sign up?", "No. Your first two months are completely free, with no card or payment method required to begin."],
-            ["Can I sell physical and digital products?", "Yes. You can manage physical and digital products in one catalog and one store order flow."],
-            ["Does Smart Masar process customer payments?", "No. Payments are completed through the provider you connect or by direct bank transfer between customer and merchant. Smart Masar displays the status and helps you manage the workflow."],
+        valueCta: "Start building your store",
+        mockupKicker: "Today at a glance",
+        mockupRevenue: "Revenue today",
+        mockupOrders: "New orders",
+        mockupStock: "Stock alerts",
+        mockupStatus: "All operations connected",
+        testimonialEyebrow: "Illustrative merchant feedback",
+        testimonialTitle: "Built to make a merchant’s day clearer.",
+        testimonials: [
+            ["Sara Ali", "Fashion store", "I finally have one place to review products and orders instead of jumping between separate tools."],
+            ["Mahmoud Muftah", "Electronics store", "The order flow is clear for my team, which has made customer follow-up much faster."],
+            ["Reem Alzwei", "Digital products", "Setting up the store and managing products feels simple, and I can see what needs attention right away."],
         ],
-        finalTitle: "Start running your store with more clarity.",
-        finalDescription: "Bring your storefront, daily operations, and the business data you need into one place.",
-        footerDescription: "A complete commerce operations platform for merchants who want clearer management and more structured growth.",
-        footerGroups: [
-            ["Platform", "Features", "Store builder", "Integrations"],
-            ["Support", "Help center", "Contact us", "Report an issue"],
-            ["Company", "Privacy", "Terms", "Sign in"],
+        contact: [
+            ["Contact support", "support@smartmasar.net"],
+            ["Visit our website", "smartmasar.net"],
+            ["Start with no commitment", "2 months free"],
         ],
-        copyright: "© Smart Masar. All rights reserved.",
+        ctaTitle: "Run your store from one place.",
+        ctaDescription: "Create your account, set up your store, and start your two-month SmartMasar trial.",
+        footer: "© SmartMasar. All rights reserved.",
     };
-
     const features: Feature[] = copy.features.map(([title, description], index) => ({
         title,
         description,
@@ -184,135 +142,178 @@ export default function LandingPage() {
 
     return (
         <main className="min-h-screen overflow-hidden bg-[#F7F5F1] text-[#0B1F33]">
-            <div className="bg-[#071725] px-5 py-2.5 text-center text-xs font-bold text-[#FFF8EA] sm:text-sm">
-                <span className="me-2 inline-block rounded-full bg-[#D98A16] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.12em] text-[#0B1F33]">{isArabic ? "عرض الإطلاق" : "Launch offer"}</span>
-                {copy.noCard}
-            </div>
-            <header className="sticky top-0 z-40 border-b border-[#0B1F33]/10 bg-[#F7F5F1]/95 backdrop-blur">
-                <div className="mx-auto flex h-[76px] max-w-[86rem] items-center justify-between px-5 sm:px-8 lg:px-10">
-                    <Link to="/" className="flex items-center gap-3" aria-label="Smart Masar home">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F33] text-lg font-black text-[#D98A16] shadow-[4px_4px_0_#D98A16]">S</span>
-                        <span className="text-start"><strong className="block text-base tracking-tight">Smart Masar</strong><span className="block text-[11px] font-medium text-slate-500">{copy.brandLine}</span></span>
+            <header className="sticky top-0 z-50 border-b border-[#0B1F33]/10 bg-[#F7F5F1]/95 backdrop-blur">
+                <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-8">
+                    <Link to="/" className="flex items-center gap-3" aria-label="SmartMasar home">
+                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0B1F33] text-lg font-black text-[#D98A16] shadow-[4px_4px_0_#D98A16]">S</span>
+                        <span className="text-start">
+                            <strong className="block text-base tracking-tight">SmartMasar</strong>
+                            <span className="block text-[11px] font-medium text-slate-500">{copy.brandLine}</span>
+                        </span>
                     </Link>
-                    <nav className="hidden items-center gap-8 text-sm font-semibold text-slate-600 lg:flex">
-                        {copy.nav.map((label, index) => <a key={label} href={["#platform", "#how-it-works", "#finance", "#pricing"][index]} className="transition hover:text-[#D98A16]">{label}</a>)}
+                    <nav className="hidden items-center gap-8 text-sm font-bold text-slate-600 lg:flex">
+                        {copy.nav.map((label, index) => <a key={label} href={["#features", "#value", "#integrations"][index]} className="transition hover:text-[#D98A16]">{label}</a>)}
                     </nav>
                     <div className="flex items-center gap-2 sm:gap-3">
-                        <LanguageSwitcher className="!h-10 !rounded-md !border-[#0B1F33] !bg-white !px-3 !text-[#0B1F33] !shadow-none hover:!border-[#D98A16] hover:!bg-[#FFF8EA] hover:!text-[#0B1F33] focus-visible:!ring-2 focus-visible:!ring-[#D98A16]/40" />
+                        <LanguageSwitcher className="!h-10 !rounded-lg !border-[#0B1F33]/20 !bg-white !px-3 !text-[#0B1F33] !shadow-none hover:!border-[#D98A16] hover:!bg-[#FFF8EA] hover:!text-[#0B1F33]" />
                         <Link to="/sign-in" className="hidden px-2 py-2 text-sm font-bold text-[#0B1F33] sm:inline-flex">{copy.signIn}</Link>
-                        <Link to="/sign-up" className="inline-flex min-h-10 items-center rounded-xl bg-[#D98A16] px-3 text-sm font-bold text-[#0B1F33] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#c77b10] sm:px-4">{copy.startFree}</Link>
+                        <Link to="/sign-up" className="inline-flex min-h-10 items-center rounded-xl bg-[#D98A16] px-3 text-sm font-black text-[#0B1F33] transition hover:-translate-y-0.5 hover:bg-[#c77b10] sm:px-4">{copy.startFree}</Link>
                     </div>
                 </div>
             </header>
 
             <section className="relative isolate overflow-hidden bg-[#071725]">
-                <div aria-hidden="true" className="absolute -start-44 top-0 h-[34rem] w-[34rem] rounded-full bg-[#D98A16]/20 blur-[120px]" />
-                <div aria-hidden="true" className="absolute -end-48 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[#1C4565]/60 blur-[100px]" />
-                <div className="relative mx-auto grid max-w-[86rem] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:px-10 lg:py-28">
+                <div aria-hidden="true" className="absolute -start-52 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#D98A16]/20 blur-[120px]" />
+                <div aria-hidden="true" className="absolute -end-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#24506f]/60 blur-[100px]" />
+                <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:py-24">
                     <div dir={isArabic ? "rtl" : "ltr"} className="max-w-xl text-start">
-                        <p className="inline-flex items-center gap-2 rounded-full border border-[#F6C36E]/35 bg-[#0B1F33]/70 px-3 py-1.5 text-xs font-bold text-[#F6C36E]"><Store size={14} />{copy.heroEyebrow}</p>
-                        <h1 className="mt-6 text-4xl font-black leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl xl:text-[4.35rem]">{copy.heroTitle}</h1>
+                        <p className="inline-flex items-center gap-2 rounded-full border border-[#F6C36E]/35 bg-white/5 px-3 py-1.5 text-xs font-bold text-[#F6C36E]"><Store size={14} />{copy.heroEyebrow}</p>
+                        <h1 className="mt-6 text-4xl font-black leading-[1.03] tracking-[-0.05em] text-white sm:text-5xl xl:text-7xl">
+                            <span className="block">{copy.heroLead}</span>
+                            <span className="block text-[#F6C36E]">{copy.heroAccent}</span>
+                        </h1>
                         <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">{copy.heroDescription}</p>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            <Link to="/sign-up" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D98A16] px-5 text-sm font-bold text-[#0B1F33] shadow-[0_10px_30px_rgba(217,138,22,0.26)] transition hover:-translate-y-0.5 hover:bg-[#F6C36E]">{copy.startFree}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
-                            <a href="#platform" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/25 px-5 text-sm font-bold text-white transition hover:border-[#F6C36E] hover:bg-white/5">{copy.viewPlatform}<ArrowRight size={17} className="rtl:rotate-180" /></a>
+                            <Link to="/sign-up" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D98A16] px-5 text-sm font-black text-[#0B1F33] shadow-[0_16px_32px_rgba(217,138,22,0.25)] transition hover:-translate-y-0.5 hover:bg-[#F6C36E]">{copy.startFree}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
+                            <a href="#features" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/25 px-5 text-sm font-bold text-white transition hover:border-[#F6C36E] hover:bg-white/5">{copy.explore}<ArrowRight size={17} className="rtl:rotate-180" /></a>
                         </div>
-                        <div className="mt-10 grid max-w-lg grid-cols-3 gap-3 border-t border-white/15 pt-6">
-                            {copy.trust.map((item, index) => <div key={item} className="text-start"><p className="text-lg font-black text-[#F6C36E]">{["01", "02", "03"][index]}</p><p className="mt-1 text-xs leading-5 text-slate-300">{item}</p></div>)}
+                        <div className="mt-10 grid grid-cols-3 gap-3 border-t border-white/15 pt-6">
+                            {copy.trust.map(([title, description]) => <div key={title}><ShieldCheck size={16} className="text-[#F6C36E]" /><p className="mt-2 text-xs font-black text-white">{title}</p><p className="mt-1 text-[11px] leading-4 text-slate-400">{description}</p></div>)}
                         </div>
                     </div>
 
-                    <div dir={isArabic ? "rtl" : "ltr"} className="relative rounded-[1.8rem] border border-white/15 bg-[#102B45]/85 p-2 shadow-[0_32px_80px_rgba(0,0,0,0.28)] sm:p-4">
-                        <span className="absolute -top-4 -end-3 hidden rounded-full bg-[#D98A16] px-3 py-2 text-xs font-black text-[#0B1F33] shadow-lg sm:block">+18.4% {isArabic ? "نمو المبيعات" : "sales growth"}</span>
-                        <span className="absolute -bottom-4 -start-3 hidden rounded-full border border-white/15 bg-[#0B1F33] px-3 py-2 text-xs font-bold text-[#F6C36E] shadow-lg sm:block">● {isArabic ? "العمليات متصلة" : "operations connected"}</span>
-                        <div className="rounded-[1.15rem] bg-white p-3 sm:p-5">
-                        <div className="flex items-center justify-between border-b border-[#0B1F33]/15 pb-4"><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#D98A16]" /><span className="h-2.5 w-2.5 rounded-full bg-[#0B1F33]/25" /><span className="h-2.5 w-2.5 rounded-full bg-[#0B1F33]/25" /></div><span className="rounded-md border border-[#0B1F33]/20 px-2.5 py-1 text-[11px] font-semibold text-[#0B1F33]">{copy.dashboard}</span></div>
-                        <div className="grid gap-4 py-5 sm:grid-cols-[1.08fr_0.92fr]">
-                            <div><div className="flex items-start justify-between"><div><p className="text-xs font-semibold text-slate-500">{copy.sales}</p><p className="mt-1 text-2xl font-black text-[#0B1F33]">12,480 <span className="text-sm text-slate-500">LYD</span></p></div><span className="rounded-md bg-[#D98A16] px-2.5 py-1 text-[11px] font-bold text-[#0B1F33]">+18.4%</span></div><div className="mt-5 flex h-28 items-end gap-2 border-b border-[#0B1F33]/15 pb-1">{[42, 57, 49, 74, 63, 90, 82, 100].map((height, index) => <span key={index} style={{ height: `${height}%` }} className={`flex-1 rounded-t-sm ${index === 7 ? "bg-[#D98A16]" : "bg-[#0B1F33]/25"}`} />)}</div><div className="mt-3 flex justify-between text-[10px] font-medium text-slate-400"><span>01</span><span>08</span><span>15</span><span>22</span><span>30</span></div></div>
-                            <div className="grid grid-cols-2 gap-3"><DashboardMetric label={copy.revenue} value="18,960" /><DashboardMetric label={copy.profit} value="6,420" /><DashboardMetric label={copy.orders} value="14" amber /><DashboardMetric label={copy.lowStock} value="3" /></div>
-                        </div>
-                        <div className="grid gap-3 border-t border-[#0B1F33]/15 pt-4 sm:grid-cols-[1.25fr_0.75fr]"><div className="rounded-lg bg-[#0B1F33] p-3"><p className="text-xs font-bold text-white">{copy.recentOrders}</p><div className="mt-3 space-y-2"><OrderRow order={copy.orderNumber} status={copy.orderStatus} /><OrderRow order={copy.orderNumberTwo} status={copy.paymentStatus} /></div></div><div className="rounded-lg border border-[#D98A16]/60 bg-[#FFF8EA] p-3"><p className="text-xs font-bold text-[#0B1F33]">{copy.connected}</p><div className="mt-3 space-y-2 text-xs text-[#0B1F33]"><p className="flex items-center gap-2"><Check size={14} className="text-[#D98A16]" />Darb Assabil</p><p className="flex items-center gap-2"><Check size={14} className="text-[#D98A16]" />Ezone Pay</p><p className="flex items-center gap-2"><Check size={14} className="text-[#D98A16]" />ERPNext</p></div></div></div>
-                        </div>
+                    <DashboardMockup isArabic={isArabic} copy={copy} />
+                </div>
+            </section>
+
+            <section id="integrations" className="border-b border-[#0B1F33]/10 bg-white px-5 py-7 sm:px-8">
+                <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-5 text-center sm:flex-row sm:gap-10">
+                    <p className="text-xs font-black uppercase tracking-[0.12em] text-slate-500">{copy.connectionLabel}</p>
+                    <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-base font-black text-[#0B1F33]/65 sm:text-lg">
+                        <span>Darb Assabil</span><span className="text-[#D98A16]">Ezone Pay</span><span>ERPNext</span>
+                    </div>
+                    <p className="hidden text-xs text-slate-500 lg:block">{copy.connectionCopy}</p>
+                </div>
+            </section>
+
+            <section id="features" className="scroll-mt-24 px-5 py-24 sm:px-8 lg:py-32">
+                <div className="mx-auto max-w-6xl text-center">
+                    <p className="text-xs font-black uppercase tracking-[0.15em] text-[#D98A16]">{copy.featuresEyebrow}</p>
+                    <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">{copy.featuresTitle}</h2>
+                    <div className="mt-14 grid gap-5 md:grid-cols-3">
+                        {features.map(({ title, description, icon: Icon }, index) => <article key={title} className={index === 1 ? "relative overflow-hidden rounded-[1.65rem] bg-[#D98A16] p-8 text-start text-[#0B1F33] shadow-[0_18px_40px_rgba(217,138,22,0.28)]" : "rounded-[1.65rem] border border-[#0B1F33]/10 bg-white p-8 text-start transition hover:-translate-y-1 hover:shadow-xl"}>
+                            <span className={index === 1 ? "flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1F33] text-[#D98A16]" : "flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF8EA] text-[#D98A16]"}><Icon size={23} /></span>
+                            <p className={index === 1 ? "mt-8 text-xs font-black uppercase tracking-[0.13em] text-[#0B1F33]/65" : "mt-8 text-xs font-black uppercase tracking-[0.13em] text-[#D98A16]"}>0{index + 1}</p>
+                            <h3 className="mt-2 text-xl font-black tracking-tight">{title}</h3>
+                            <p className={index === 1 ? "mt-4 leading-7 text-[#0B1F33]/80" : "mt-4 leading-7 text-slate-600"}>{description}</p>
+                            {index === 1 && <div aria-hidden="true" className="absolute -bottom-20 -end-16 h-48 w-48 rounded-full border-[28px] border-[#F6C36E]/70" />}
+                        </article>)}
                     </div>
                 </div>
             </section>
 
-            <section className="border-b border-[#0B1F33]/10 bg-[#FFF8EA]"><div className="mx-auto grid max-w-[86rem] gap-5 px-5 py-6 sm:grid-cols-3 sm:px-8 lg:px-10">{copy.trust.map((item) => <p key={item} className="flex items-center gap-3 text-sm font-black text-[#0B1F33]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D98A16]/60 bg-white text-[#D98A16]"><ShieldCheck size={16} /></span>{item}</p>)}</div></section>
-
-            <section id="platform" className="scroll-mt-5 px-5 py-24 sm:px-8 lg:px-10 lg:py-36">
-                <div className="mx-auto max-w-[86rem]">
-                    <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-                        <div dir={isArabic ? "rtl" : "ltr"} className="text-start">
-                            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#D98A16]">{copy.platformEyebrow}</p>
-                            <h2 className="mt-5 max-w-xl text-4xl font-black leading-[1.06] tracking-[-0.045em] sm:text-5xl">{copy.platformTitle}</h2>
-                            <p className="mt-6 max-w-lg leading-8 text-slate-600">{copy.platformDescription}</p>
-                            <a href="#how-it-works" className="mt-8 inline-flex items-center gap-2 border-b-2 border-[#D98A16] pb-1 text-sm font-black text-[#0B1F33] transition hover:text-[#D98A16]">{copy.viewPlatform}<ArrowRight size={16} className="rtl:rotate-180" /></a>
-                            <div className="mt-12 grid grid-cols-3 border-y border-[#0B1F33]/10 py-5">
-                                {copy.trust.map((item, index) => <div key={item} className="px-3 first:ps-0"><p className="text-2xl font-black text-[#D98A16]">0{index + 1}</p><p className="mt-2 text-xs leading-5 text-slate-600">{item}</p></div>)}
-                            </div>
-                        </div>
-
-                        <div dir={isArabic ? "rtl" : "ltr"} className="relative min-h-[31rem] overflow-hidden rounded-[2rem] bg-[#0B1F33] p-5 shadow-[20px_20px_0_rgba(217,138,22,0.22)] sm:p-8">
-                            <div aria-hidden="true" className="absolute -end-24 -top-24 h-64 w-64 rounded-full border-[28px] border-[#D98A16]/30" />
-                            <div aria-hidden="true" className="absolute -bottom-20 -start-10 h-64 w-64 rounded-full bg-[#1B4668]/70 blur-3xl" />
-                            <div className="relative mx-auto max-w-xl rounded-2xl border border-white/15 bg-[#102B45] p-4 shadow-2xl sm:p-6">
-                                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                                    <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#D98A16]" /><span className="h-2.5 w-2.5 rounded-full bg-white/25" /><span className="h-2.5 w-2.5 rounded-full bg-white/25" /></div>
-                                    <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold text-slate-200">{copy.dashboard}</span>
-                                </div>
-                                <div className="mt-5 grid grid-cols-3 gap-3">
-                                    <LandingMetric label={copy.revenue} value="18,960" />
-                                    <LandingMetric label={copy.profit} value="6,420" />
-                                    <LandingMetric label={copy.orders} value="14" emphasis />
-                                </div>
-                                <div className="mt-4 rounded-xl border border-white/10 bg-[#071725] p-4">
-                                    <div className="flex items-end gap-2">
-                                        {[34, 48, 42, 68, 54, 85, 66, 98].map((height, index) => <span key={index} style={{ height: `${height}px` }} className={index === 7 ? "flex-1 rounded-t bg-[#D98A16]" : "flex-1 rounded-t bg-white/20"} />)}
-                                    </div>
-                                    <div className="mt-3 flex justify-between text-[10px] text-slate-500"><span>01</span><span>08</span><span>15</span><span>22</span><span>30</span></div>
-                                </div>
-                                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                                    <div className="rounded-xl bg-white/5 p-3"><p className="text-[11px] font-bold text-slate-300">{copy.recentOrders}</p><p className="mt-3 text-xs text-[#F6C36E]">{copy.orderNumber} · {copy.orderStatus}</p><p className="mt-2 text-xs text-slate-400">{copy.orderNumberTwo} · {copy.paymentStatus}</p></div>
-                                    <div className="rounded-xl bg-[#D98A16] p-3 text-[#0B1F33]"><p className="text-[11px] font-black">{copy.connected}</p><p className="mt-3 text-xs font-bold">Darb Assabil</p><p className="mt-2 text-xs font-bold">Ezone Pay · ERPNext</p></div>
-                                </div>
-                            </div>
-                            <div className="absolute bottom-6 end-6 rounded-xl border border-white/15 bg-[#071725]/95 px-4 py-3 text-xs font-bold text-[#F6C36E] shadow-xl">● {isArabic ? "كل أدواتك في مساحة واحدة" : "Every tool in one workspace"}</div>
-                        </div>
+            <section id="value" className="scroll-mt-24 bg-white px-5 py-24 sm:px-8 lg:py-32">
+                <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+                    <div dir={isArabic ? "rtl" : "ltr"} className="max-w-xl text-start">
+                        <p className="text-xs font-black uppercase tracking-[0.15em] text-[#D98A16]">{copy.valueEyebrow}</p>
+                        <h2 className="mt-5 text-3xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">{copy.valueTitle}</h2>
+                        <p className="mt-6 leading-8 text-slate-600">{copy.valueDescription}</p>
+                        <ul className="mt-8 space-y-4">
+                            {copy.valuePoints.map((point) => <li key={point} className="flex items-start gap-3 text-sm font-semibold leading-6 text-[#0B1F33]"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#D98A16] text-[#0B1F33]"><Check size={13} strokeWidth={3} /></span>{point}</li>)}
+                        </ul>
+                        <Link to="/sign-up" className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#0B1F33] px-5 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#102B45]">{copy.valueCta}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
                     </div>
+                    <ValueMockup copy={copy} />
+                </div>
+            </section>
 
-                    <div className="mt-20 grid overflow-hidden rounded-[1.65rem] border border-[#0B1F33]/10 bg-[#0B1F33]/10 sm:grid-cols-2 lg:grid-cols-4">
-                        {features.map(({ title, description, icon: Icon }, index) => <article key={title} className="group min-h-64 bg-[#F7F5F1] p-7 transition duration-300 hover:bg-white"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#0B1F33]/10 bg-white text-[#D98A16] transition group-hover:bg-[#0B1F33]"><Icon size={21} /></span><p className="mt-8 text-xs font-black text-[#D98A16]">0{index + 1}</p><h3 className="mt-2 text-base font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{description}</p></article>)}
+            <section className="px-5 py-24 sm:px-8 lg:py-32">
+                <div className="mx-auto max-w-6xl text-center">
+                    <p className="text-xs font-black uppercase tracking-[0.15em] text-[#D98A16]">{copy.testimonialEyebrow}</p>
+                    <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">{copy.testimonialTitle}</h2>
+                    <div className="mt-14 grid gap-5 md:grid-cols-3">
+                        {copy.testimonials.map(([name, role, quote]) => <article key={name} dir={isArabic ? "rtl" : "ltr"} className="rounded-2xl border border-[#0B1F33]/10 bg-white p-6 text-start shadow-sm">
+                            <div className="flex items-center gap-3">
+                                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#0B1F33] text-sm font-black text-[#F6C36E]">{name.slice(0, 1)}</span>
+                                <div><p className="text-sm font-black">{name}</p><p className="mt-0.5 text-xs text-slate-500">{role}</p></div>
+                            </div>
+                            <p className="mt-5 text-[#D98A16]">★★★★★</p>
+                            <p className="mt-4 text-sm leading-7 text-slate-600">“{quote}”</p>
+                        </article>)}
                     </div>
                 </div>
             </section>
 
-            <section id="how-it-works" className="scroll-mt-5 border-y border-[#0B1F33]/10 bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"><div className="mx-auto max-w-7xl"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#D98A16]">{copy.workflowEyebrow}</p><h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{copy.workflowTitle}</h2></div><div className="mt-12 grid gap-5 md:grid-cols-4">{copy.steps.map(([number, title, description], index) => <article key={number} className="relative border-t-4 border-[#0B1F33] bg-[#FAFAF7] p-6"><span className="text-4xl font-black text-[#D98A16]">{number}</span><h3 className="mt-8 text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>{index < copy.steps.length - 1 && <ArrowRight size={18} className="absolute -end-3 top-10 hidden bg-white text-[#D98A16] rtl:rotate-180 md:block" />}</article>)}</div></div></section>
+            <section className="bg-[#071725] px-5 py-7 text-white sm:px-8">
+                <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3 sm:divide-x sm:divide-white/15 rtl:sm:divide-x-reverse">
+                    {copy.contact.map(([label, value], index) => <div key={label} className="flex items-center justify-center gap-3 px-4 py-3 text-center sm:justify-start sm:text-start">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D98A16] text-[#0B1F33]">{index === 0 ? <Mail size={19} /> : index === 1 ? <Globe2 size={19} /> : <Store size={19} />}</span>
+                        <div><p className="text-[11px] font-black uppercase tracking-[0.1em] text-slate-400">{label}</p><p className="mt-1 text-sm font-black text-white">{value}</p></div>
+                    </div>)}
+                </div>
+            </section>
 
-            <section id="finance" className="scroll-mt-5 bg-[#0B1F33] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-28"><div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.87fr_1.13fr]"><div dir={isArabic ? "rtl" : "ltr"} className="text-start"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#F6C36E]">{copy.financeEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{copy.financeTitle}</h2><p className="mt-5 leading-7 text-slate-300">{copy.financeDescription}</p><ul className="mt-7 space-y-3">{copy.financePoints.map((point) => <li key={point} className="flex items-start gap-3 text-sm leading-6 text-white"><span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D98A16] text-[#0B1F33]"><Check size={13} strokeWidth={3} /></span>{point}</li>)}</ul></div><div dir={isArabic ? "rtl" : "ltr"} className="border border-white/20 bg-[#102B45] p-5 sm:p-8"><div className="flex items-center justify-between border-b border-white/15 pb-5"><div><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#F6C36E]">ERPNext</p><p className="mt-1 text-lg font-black">{isArabic ? "من عمليات المتجر إلى رؤية مالية" : "From store activity to financial visibility"}</p></div><Landmark className="text-[#D98A16]" size={28} /></div><div className="mt-8 grid gap-3 sm:grid-cols-5">{copy.financeFlow.map((label, index) => <div key={label} className="relative"><div className={`flex min-h-24 items-center justify-center border p-3 text-center text-sm font-bold ${index === 4 ? "border-[#D98A16] bg-[#D98A16] text-[#0B1F33]" : "border-white/20 bg-[#0B1F33] text-white"}`}>{label}</div>{index < 4 && <ArrowRight size={17} className="absolute -end-5 top-1/2 z-10 hidden -translate-y-1/2 bg-[#102B45] text-[#D98A16] rtl:rotate-180 sm:block" />}</div>)}</div><div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/15 pt-5"><FinanceStat value="+18.4%" label={isArabic ? "نمو المبيعات" : "Sales growth"} /><FinanceStat value="34.2%" label={isArabic ? "هامش الربح" : "Profit margin"} /><FinanceStat value="100%" label={isArabic ? "رؤية منظمة" : "Connected view"} /></div></div></div></section>
+            <section className="bg-[#D98A16] px-5 py-20 text-center text-[#0B1F33] sm:px-8 lg:py-24">
+                <div className="mx-auto max-w-3xl">
+                    <Store className="mx-auto" size={30} />
+                    <h2 className="mt-5 text-3xl font-black tracking-[-0.04em] sm:text-5xl">{copy.ctaTitle}</h2>
+                    <p className="mx-auto mt-4 max-w-xl leading-7 text-[#0B1F33]/80">{copy.ctaDescription}</p>
+                    <Link to="/sign-up" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#0B1F33] px-6 text-sm font-black text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#102B45]">{copy.startFree}<ArrowRight size={17} className="rtl:rotate-180" /></Link>
+                </div>
+            </section>
 
-            <section id="pricing" className="scroll-mt-5 px-5 py-20 sm:px-8 lg:px-10 lg:py-28"><div className="mx-auto grid max-w-7xl overflow-hidden rounded-xl border border-[#0B1F33]/15 bg-white lg:grid-cols-[1.1fr_0.9fr]"><div className="p-8 sm:p-12"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#D98A16]">{copy.pricingEyebrow}</p><h2 className="mt-4 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">{copy.pricingTitle}</h2><p className="mt-5 max-w-xl leading-7 text-slate-600">{copy.pricingDescription}</p><Link to="/sign-up" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#D98A16] px-5 text-sm font-bold text-[#0B1F33] transition hover:bg-[#c77b10]">{copy.pricingCta}<ArrowRight size={17} className="rtl:rotate-180" /></Link></div><div className="bg-[#0B1F33] p-8 text-white sm:p-12"><p className="text-5xl font-black text-[#D98A16]">2</p><p className="mt-1 text-xl font-black">{isArabic ? "شهران مجاناً" : "Months free"}</p><div className="mt-8 space-y-4">{copy.pricingPoints.map((point) => <p key={point} className="flex gap-3 text-sm leading-6 text-slate-200"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D98A16] text-[#0B1F33]"><Check size={13} strokeWidth={3} /></span>{point}</p>)}</div></div></div></section>
-
-            <section className="border-t border-[#0B1F33]/10 bg-white px-5 py-20 sm:px-8 lg:px-10"><div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[0.13em] text-[#D98A16]">{copy.faqEyebrow}</p><h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{copy.faqTitle}</h2></div><div className="mt-10 space-y-3">{copy.faqs.map(([question, answer]) => <details key={question} className="group border border-[#0B1F33]/15 bg-[#FAFAF7] px-5 py-4"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-black"><span>{question}</span><ChevronDown size={18} className="shrink-0 text-[#D98A16] transition group-open:rotate-180" /></summary><p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{answer}</p></details>)}</div></div></section>
-
-            <section className="bg-[#0B1F33] px-5 py-20 text-center text-white sm:px-8 lg:px-10"><div className="mx-auto max-w-3xl"><Store className="mx-auto text-[#D98A16]" size={30} /><h2 className="mt-5 text-3xl font-black tracking-tight sm:text-4xl">{copy.finalTitle}</h2><p className="mx-auto mt-4 max-w-xl leading-7 text-slate-300">{copy.finalDescription}</p><Link to="/sign-up" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#D98A16] px-5 text-sm font-bold text-[#0B1F33] transition hover:bg-[#F6C36E]">{copy.startFree}<ArrowRight size={17} className="rtl:rotate-180" /></Link><p className="mt-4 text-sm font-medium text-slate-300">{copy.noCard}</p></div></section>
-
-            <footer className="bg-[#071725] px-5 pb-7 pt-14 text-slate-300 sm:px-8 lg:px-10"><div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.3fr_2fr]"><div><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D98A16] text-lg font-black text-[#0B1F33]">S</span><strong className="text-white">Smart Masar</strong></div><p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">{copy.footerDescription}</p></div><div className="grid grid-cols-3 gap-5">{copy.footerGroups.map(([heading, ...links]) => <div key={heading}><p className="text-sm font-black text-white">{heading}</p><div className="mt-4 space-y-2.5">{links.map((label) => <a key={label} href={label === "Report an issue" || label === "الإبلاغ عن مشكلة" ? "/support" : "#"} className="block text-sm text-slate-400 transition hover:text-[#F6C36E]">{label}</a>)}</div></div>)}</div></div><div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-xs text-slate-500">{copy.copyright}</div></footer>
+            <footer className="bg-[#071725] px-5 py-8 text-center text-xs text-slate-500 sm:px-8">{copy.footer}</footer>
         </main>
     );
 }
 
-function DashboardMetric({ label, value, amber = false }: { label: string; value: string; amber?: boolean }) {
-    return <div className="rounded-lg bg-[#EEF3F7] p-3"><p className="text-[10px] font-medium leading-4 text-slate-500">{label}</p><p className={`mt-2 text-xl font-black ${amber ? "text-[#D98A16]" : "text-[#0B1F33]"}`}>{value}</p></div>;
+function DashboardMockup({ isArabic, copy }: { isArabic: boolean; copy: { mockupKicker: string; mockupRevenue: string; mockupOrders: string; mockupStock: string; mockupStatus: string } }) {
+    return (
+        <div dir={isArabic ? "rtl" : "ltr"} className="relative rounded-[1.8rem] border border-white/15 bg-[#102B45]/85 p-2 shadow-[0_32px_80px_rgba(0,0,0,0.35)] sm:p-4">
+            <span className="absolute -top-4 -end-3 hidden rounded-full bg-[#D98A16] px-3 py-2 text-xs font-black text-[#0B1F33] shadow-lg sm:block">+18.4% {isArabic ? "نمو المبيعات" : "sales growth"}</span>
+            <div className="rounded-[1.15rem] bg-[#F7F5F1] p-4 sm:p-6">
+                <div className="flex items-center justify-between border-b border-[#0B1F33]/15 pb-4">
+                    <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#D98A16]" /><span className="h-2.5 w-2.5 rounded-full bg-[#0B1F33]/25" /><span className="h-2.5 w-2.5 rounded-full bg-[#0B1F33]/25" /></div>
+                    <span className="rounded-full border border-[#0B1F33]/15 px-3 py-1 text-[10px] font-black">{copy.mockupKicker}</span>
+                </div>
+                <div className="mt-5 grid gap-4 sm:grid-cols-[1.1fr_0.9fr]">
+                    <div className="rounded-xl bg-white p-4">
+                        <p className="text-xs font-bold text-slate-500">{copy.mockupRevenue}</p>
+                        <p className="mt-2 text-2xl font-black">18,960 <span className="text-sm text-slate-500">د.ل</span></p>
+                        <div className="mt-5 flex h-28 items-end gap-2 border-b border-[#0B1F33]/10 pb-1">
+                            {[36, 52, 44, 70, 60, 91, 77, 100].map((height, index) => <span key={index} style={{ height }} className={index === 7 ? "flex-1 rounded-t bg-[#D98A16]" : "flex-1 rounded-t bg-[#0B1F33]/20"} />)}
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                        <SmallMetric label={copy.mockupOrders} value="14" />
+                        <SmallMetric label={copy.mockupStock} value="3" amber />
+                        <div className="col-span-2 rounded-xl bg-[#0B1F33] p-4 text-white"><p className="text-xs font-bold text-slate-300">{copy.mockupStatus}</p><p className="mt-3 text-xs font-bold text-[#F6C36E]">Darb Assabil · Ezone Pay · ERPNext</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
 }
 
-function LandingMetric({ label, value, emphasis = false }: { label: string; value: string; emphasis?: boolean }) {
-    return <div className={`rounded-xl border p-3 ${emphasis ? "border-[#D98A16]/50 bg-[#D98A16]/10" : "border-white/10 bg-white/5"}`}><p className="text-[10px] leading-4 text-slate-400">{label}</p><p className={`mt-2 text-lg font-black ${emphasis ? "text-[#F6C36E]" : "text-white"}`}>{value}</p></div>;
+function ValueMockup({ copy }: { copy: { mockupKicker: string; mockupRevenue: string; mockupOrders: string; mockupStock: string } }) {
+    return (
+        <div className="relative min-h-[28rem] overflow-hidden rounded-[2rem] bg-[#0B1F33] p-6 shadow-[20px_20px_0_rgba(217,138,22,0.22)] sm:p-9">
+            <div aria-hidden="true" className="absolute -end-20 -top-20 h-64 w-64 rounded-full border-[32px] border-[#D98A16]/30" />
+            <div aria-hidden="true" className="absolute -bottom-24 -start-16 h-64 w-64 rounded-full bg-[#24506f] blur-3xl" />
+            <div className="relative rounded-2xl border border-white/15 bg-[#102B45] p-5 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4"><span className="text-xs font-black text-[#F6C36E]">{copy.mockupKicker}</span><span className="h-8 w-8 rounded-lg bg-[#D98A16]" /></div>
+                <div className="mt-6 grid grid-cols-3 gap-3"><DarkMetric label={copy.mockupRevenue} value="18.9K" /><DarkMetric label={copy.mockupOrders} value="14" /><DarkMetric label={copy.mockupStock} value="3" /></div>
+                <div className="mt-5 rounded-xl bg-[#071725] p-4"><div className="flex h-28 items-end gap-2">{[32, 46, 58, 49, 72, 66, 87, 100].map((height, index) => <span key={index} style={{ height }} className={index === 7 ? "flex-1 rounded-t bg-[#D98A16]" : "flex-1 rounded-t bg-white/20"} />)}</div></div>
+            </div>
+            <div className="absolute -bottom-1 end-6 rounded-xl bg-[#D98A16] px-5 py-4 text-[#0B1F33] shadow-xl"><p className="text-[11px] font-black uppercase tracking-[0.12em]">SmartMasar</p><p className="mt-1 text-lg font-black">+18.4%</p></div>
+        </div>
+    );
 }
 
-function OrderRow({ order, status }: { order: string; status: string }) {
-    return <div className="flex items-center justify-between gap-2"><span className="text-[11px] font-semibold text-slate-200">{order}</span><span className="text-[10px] text-[#F6C36E]">{status}</span></div>;
+function SmallMetric({ label, value, amber = false }: { label: string; value: string; amber?: boolean }) {
+    return <div className={amber ? "rounded-xl bg-[#FFF8EA] p-3" : "rounded-xl bg-[#EEF3F7] p-3"}><p className="text-[10px] leading-4 text-slate-500">{label}</p><p className={amber ? "mt-2 text-xl font-black text-[#D98A16]" : "mt-2 text-xl font-black"}>{value}</p></div>;
 }
 
-function FinanceStat({ value, label }: { value: string; label: string }) {
-    return <div><p className="text-lg font-black text-[#F6C36E]">{value}</p><p className="mt-1 text-[10px] font-medium text-slate-400">{label}</p></div>;
+function DarkMetric({ label, value }: { label: string; value: string }) {
+    return <div className="rounded-xl border border-white/10 bg-white/5 p-3"><p className="text-[10px] text-slate-400">{label}</p><p className="mt-2 text-lg font-black text-white">{value}</p></div>;
 }
