@@ -92,6 +92,11 @@ export default function ProductDetailsModal({
                                 ].join(" ")}>
                                     {product.productType}
                                 </span>
+                                {product.category?.name && (
+                                    <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-200">
+                                        {product.category.name}
+                                    </span>
+                                )}
                             </div>
 
                             <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-400">

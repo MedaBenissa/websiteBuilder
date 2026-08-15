@@ -299,7 +299,7 @@ export function ProductsPageView({
 
     const [query, setQuery] = useState("");
     const [category, setCategory] =
-        useState("All");
+        useState("");
     const [sort, setSort] =
         useState(settings.defaultSort);
     const [filtersOpen, setFiltersOpen] =
@@ -307,11 +307,14 @@ export function ProductsPageView({
     const [inStockOnly, setInStockOnly] =
         useState(false);
 
-    /*
-     * Categories are not part of the current product MVP.
-     * Keep only the All option until category support exists.
-     */
-    const categories = ["All"];
+    const categories = useMemo(() => [
+        "",
+        ...Array.from(new Set(
+            products
+                .map((product) => product.categoryName?.trim() ?? "")
+                .filter(Boolean),
+        )).sort((first, second) => first.localeCompare(second)),
+    ], [products]);
 
     const filteredProducts = useMemo(() => {
         const normalized =
@@ -329,7 +332,7 @@ export function ProductsPageView({
                         .includes(normalized);
 
                 const matchesCategory =
-                    category === "All";
+                    category === "" || product.categoryName === category;
 
                 const matchesAvailability =
                     !inStockOnly ||
@@ -431,7 +434,7 @@ export function ProductsPageView({
                                         setCategory(item)
                                     }
                                 >
-                                    <span>{item}</span>
+                                <span>{item || "All"}</span>
                                     {item === category && (
                                         <Check size={14} />
                                     )}

@@ -1131,7 +1131,7 @@ export function ProductCollectionSection({
     } = useStorefrontRuntime();
 
     const [filter, setFilter] =
-        useState("All");
+        useState("");
 
     const sourceProducts = useMemo(() => {
         if (source === "Featured") {
@@ -1151,15 +1151,19 @@ export function ProductCollectionSection({
         return products;
     }, [products, source]);
 
-    /*
-     * Categories are not part of the current product MVP.
-     * Keep the existing filter UI dormant until category
-     * support is introduced.
-     */
-    const categories = ["All"];
+    const categories = useMemo(() => [
+        "",
+        ...Array.from(new Set(
+            sourceProducts
+                .map((product) => product.categoryName?.trim() ?? "")
+                .filter(Boolean),
+        )).sort((first, second) => first.localeCompare(second)),
+    ], [sourceProducts]);
 
     const displayed =
-        sourceProducts.slice(
+        sourceProducts.filter((product) =>
+            filter === "" || product.categoryName === filter,
+        ).slice(
             0,
             Math.max(1, limit),
         );
@@ -1212,7 +1216,7 @@ export function ProductCollectionSection({
                                         )
                                     }
                                 >
-                                    {category}
+                                    {category || "All"}
                                 </button>
                             ),
                         )}

@@ -34,6 +34,7 @@ import {
 
 export interface ProductFormValues {
     name: string;
+    categoryName: string;
     description: string;
     price: number;
     unitCost: number | null;
@@ -65,6 +66,7 @@ interface ProductFormModalProps {
     mode: "create" | "edit";
     product?: Product | null;
     currencyCode: string;
+    categories: string[];
     saving: boolean;
     error: string | null;
     onClose: () => void;
@@ -128,6 +130,7 @@ export default function ProductFormModal({
     mode,
     product,
     currencyCode,
+    categories,
     saving,
     error,
     onClose,
@@ -142,6 +145,9 @@ export default function ProductFormModal({
      * converted into numbers only when submitting.
      */
     const [name, setName] =
+        useState("");
+
+    const [categoryName, setCategoryName] =
         useState("");
 
     const [description, setDescription] =
@@ -242,6 +248,7 @@ export default function ProductFormModal({
         setRemovingImageUrl(null);
 
         setName(product?.name ?? "");
+        setCategoryName(product?.category?.name ?? "");
 
         setDescription(
             product?.description ?? "",
@@ -703,6 +710,7 @@ export default function ProductFormModal({
 
         await onSubmit({
             name: normalizedName,
+            categoryName: categoryName.trim(),
             description:
                 normalizedDescription,
             price: colors.length > 0
@@ -860,6 +868,37 @@ export default function ProductFormModal({
                                 autoFocus
                                 className="mt-2 h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500"
                             />
+                        </label>
+
+                        <label className="block">
+                            <div className="flex items-baseline justify-between gap-3">
+                                <span className="text-sm font-medium text-slate-300">
+                                    {t("Category")}
+                                </span>
+                                <span className="text-xs text-slate-500">
+                                    {t("Optional")}
+                                </span>
+                            </div>
+
+                            <input
+                                type="text"
+                                list="product-category-options"
+                                value={categoryName}
+                                onChange={(event) =>
+                                    setCategoryName(event.target.value)
+                                }
+                                maxLength={80}
+                                placeholder={String(t("Select or type a new category"))}
+                                className="mt-2 h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 text-sm text-white outline-none placeholder:text-slate-600 focus:border-violet-500"
+                            />
+                            <datalist id="product-category-options">
+                                {categories.map((category) => (
+                                    <option key={category} value={category} />
+                                ))}
+                            </datalist>
+                            <p className="mt-2 text-xs leading-5 text-slate-500">
+                                {t("Choose an existing category or type a new one. It is saved when this product is saved.")}
+                            </p>
                         </label>
 
                         <label className="block">

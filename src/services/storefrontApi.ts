@@ -101,6 +101,7 @@ export interface StorefrontProduct {
     stockQuantity: number;
     inStock: boolean;
     productType: StorefrontProductType;
+    categoryName?: string | null;
     colors: StorefrontProductColor[];
     featured: boolean;
 }
@@ -562,6 +563,7 @@ function validateProduct(
                 ? record.inStock
                 : stockQuantity > 0,
         productType: record.productType === "Digital" ? "Digital" : "Physical",
+        categoryName: asNullableString(record.categoryName),
         colors,
         featured:
             typeof record.featured === "boolean"

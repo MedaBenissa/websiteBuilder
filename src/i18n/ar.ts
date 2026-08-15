@@ -231,6 +231,8 @@ export const arabicTranslations: Record<string, string> = {
     "Store description": "وصف المتجر",
     "Tell customers what your store offers...": "أخبر العملاء بما يقدمه متجرك...",
     "Category": "الفئة",
+    "Select or type a new category": "اختر فئة أو اكتب فئة جديدة",
+    "Choose an existing category or type a new one. It is saved when this product is saved.": "اختر فئة موجودة أو اكتب فئة جديدة. سيتم حفظها عند حفظ المنتج.",
     "Select a category": "اختر فئة",
     "Select country": "اختر الدولة",
     "Default currency": "العملة الافتراضية",

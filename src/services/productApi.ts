@@ -21,9 +21,15 @@ export interface ProductColor {
     stockQuantity: number;
 }
 
+export interface ProductCategory {
+    id: number;
+    name: string;
+}
+
 export interface Product {
     id: number;
     merchantId: number;
+    category?: ProductCategory | null;
     name: string;
     description: string;
     price: number;
@@ -64,6 +70,7 @@ export interface PaginationResponse<T> {
 
 export interface CreateProductPayload {
     name: string;
+    categoryName?: string | null;
     description: string;
     price: number;
     unitCost: number | null;
@@ -84,6 +91,7 @@ export interface CreateProductPayload {
 
 export interface UpdateProductPayload {
     name?: string;
+    categoryName?: string | null;
     description?: string;
     price?: number;
     unitCost?: number | null;
@@ -144,6 +152,16 @@ export function getProducts(
     return authenticatedRequest<PaginationResponse<Product>>(
         getToken,
         `/api/v1/merchants/${merchantId}/products?${query.toString()}`,
+    );
+}
+
+export function getProductCategories(
+    getToken: GetTokenFunction,
+    merchantId: number,
+): Promise<ProductCategory[]> {
+    return authenticatedRequest<ProductCategory[]>(
+        getToken,
+        `/api/v1/merchants/${merchantId}/products/categories`,
     );
 }
 

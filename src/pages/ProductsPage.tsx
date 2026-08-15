@@ -39,11 +39,13 @@ import {
     createProduct,
     deleteProduct,
     getProduct,
+    getProductCategories,
     getProducts,
     updateProduct,
     type PaginationResponse,
     type Product,
     type ProductColor,
+    type ProductCategory,
 } from "../services/productApi";
 
 import {
@@ -180,6 +182,12 @@ export default function ProductsPage() {
             hasPrevious: false,
         });
 
+    const [categories, setCategories] =
+        useState<ProductCategory[]>([]);
+
+    const categoriesRequestRef =
+        useRef<number | null>(null);
+
     const [page, setPage] =
         useState(0);
 
@@ -276,6 +284,19 @@ export default function ProductsPage() {
     useEffect(() => {
         void loadProducts();
     }, [loadProducts]);
+
+    useEffect(() => {
+        if (!activeMerchant || categoriesRequestRef.current === activeMerchant.id) {
+            return;
+        }
+
+        categoriesRequestRef.current = activeMerchant.id;
+        void getProductCategories(getToken, activeMerchant.id)
+            .then(setCategories)
+            .catch(() => {
+                categoriesRequestRef.current = null;
+            });
+    }, [activeMerchant?.id, getToken]);
 
     if (!activeMerchant) {
         return null;
@@ -375,6 +396,7 @@ export default function ProductsPage() {
                         merchant.id,
                         {
                             name: values.name,
+                            categoryName: values.categoryName,
                             description:
                                 values.description,
                             price: values.price,
@@ -447,6 +469,7 @@ export default function ProductsPage() {
                     selectedProduct.id,
                     {
                         name: values.name,
+                        categoryName: values.categoryName,
                         description: values.description,
                         price: values.price,
                         unitCost: values.unitCost,
@@ -510,6 +533,12 @@ export default function ProductsPage() {
 
             setFormMode(null);
             setSelectedProduct(null);
+
+            // A newly typed category is created by the same product-save transaction.
+            // Refresh the lightweight category list so it is immediately reusable.
+            void getProductCategories(getToken, merchant.id)
+                .then(setCategories)
+                .catch(() => undefined);
 
             loadedRequestRef.current =
                 null;
@@ -1028,6 +1057,7 @@ export default function ProductsPage() {
                     currencyCode={
                         merchant.currencyCode
                     }
+                    categories={categories.map((category) => category.name)}
                     saving={saving}
                     error={actionError}
                     onClose={() => {
