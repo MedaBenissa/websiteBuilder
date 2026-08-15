@@ -1884,16 +1884,17 @@ export function CheckoutPageView() {
             );
             return;
         }
+        if (!libyanPhoneForRequest(customerPhone)) {
+            setError(
+                text(
+                    "Enter a valid Libyan phone number.",
+                    "أدخل رقم هاتف ليبي صحيحًا.",
+                ),
+            );
+            return;
+        }
+
         if (deliveryEnabled) {
-            if (!libyanPhoneForRequest(customerPhone)) {
-                setError(
-                    text(
-                        "Phone number is required for delivery.",
-                        "رقم الهاتف مطلوب للتوصيل.",
-                    ),
-                );
-                return;
-            }
             if (!destinationCity || !selectedAreaOption) {
                 setError(
                     text(
@@ -2389,7 +2390,7 @@ export function CheckoutPageView() {
                                 <div className="sf-phone-field" dir="ltr">
                                     <span className="sf-phone-prefix">+218</span>
                                     <input
-                                        required={deliveryEnabled}
+                                        required
                                         type="tel"
                                         inputMode="numeric"
                                         value={customerPhone}
