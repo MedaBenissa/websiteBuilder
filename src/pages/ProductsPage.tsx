@@ -48,6 +48,10 @@ import {
     type ProductCategory,
 } from "../services/productApi";
 
+import type {
+    MerchantCategory,
+} from "../services/merchantApi";
+
 import {
     deleteProductImage,
     uploadProductImages,
@@ -96,6 +100,26 @@ function resolveUploadedColorImages(
         };
     });
 }
+
+const PRODUCT_CATEGORY_SUGGESTIONS: Record<MerchantCategory, string[]> = {
+    ELECTRONICS: ["Smartphones", "Laptops", "Tablets", "Audio", "Accessories"],
+    FASHION: ["Clothing", "Shoes", "Bags", "Accessories"],
+    BEAUTY: ["Skincare", "Makeup", "Haircare", "Fragrance"],
+    HEALTH_AND_WELLNESS: ["Supplements", "Fitness", "Personal care", "Wellness"],
+    HOME_AND_GARDEN: ["Furniture", "Home decor", "Kitchen", "Garden"],
+    FOOD_AND_BEVERAGE: ["Groceries", "Snacks", "Beverages", "Coffee & tea"],
+    SPORTS_AND_FITNESS: ["Fitness equipment", "Sportswear", "Outdoor", "Accessories"],
+    BOOKS_AND_MEDIA: ["Books", "Stationery", "Media", "Gifts"],
+    DIGITAL_PRODUCTS: ["Games", "Software", "Gift cards", "Digital codes"],
+    SOFTWARE: ["Subscriptions", "Licenses", "Templates", "Tools"],
+    SERVICES: ["Consultations", "Bookings", "Packages", "Memberships"],
+    AUTOMOTIVE: ["Parts", "Accessories", "Car care", "Electronics"],
+    JEWELRY_AND_ACCESSORIES: ["Jewelry", "Watches", "Bags", "Accessories"],
+    TOYS_AND_GAMES: ["Toys", "Games", "Collectibles", "Educational"],
+    PET_SUPPLIES: ["Food", "Toys", "Grooming", "Accessories"],
+    ARTS_AND_CRAFTS: ["Art supplies", "Handmade", "Home decor", "Gifts"],
+    OTHER: ["New arrivals", "Best sellers", "Accessories", "Gifts"],
+};
 
 function statusClass(
     status: Product["productStatus"],
@@ -1058,6 +1082,7 @@ export default function ProductsPage() {
                         merchant.currencyCode
                     }
                     categories={categories.map((category) => category.name)}
+                    suggestedCategories={PRODUCT_CATEGORY_SUGGESTIONS[merchant.category] ?? []}
                     saving={saving}
                     error={actionError}
                     onClose={() => {

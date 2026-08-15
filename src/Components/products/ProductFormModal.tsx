@@ -67,6 +67,7 @@ interface ProductFormModalProps {
     product?: Product | null;
     currencyCode: string;
     categories: string[];
+    suggestedCategories: string[];
     saving: boolean;
     error: string | null;
     onClose: () => void;
@@ -131,6 +132,7 @@ export default function ProductFormModal({
     product,
     currencyCode,
     categories,
+    suggestedCategories,
     saving,
     error,
     onClose,
@@ -138,6 +140,13 @@ export default function ProductFormModal({
     onRemoveSavedImage,
 }: ProductFormModalProps) {
     const { t } = useI18n();
+
+    const existingCategoryKeys = new Set(
+        categories.map((category) => category.trim().toLocaleLowerCase()),
+    );
+    const visibleSuggestions = suggestedCategories.filter(
+        (category) => !existingCategoryKeys.has(category.toLocaleLowerCase()),
+    );
 
     /*
      * Input state stays as strings because browser
@@ -896,8 +905,54 @@ export default function ProductFormModal({
                                     <option key={category} value={category} />
                                 ))}
                             </datalist>
-                            <p className="mt-2 text-xs leading-5 text-slate-500">
-                                {t("Choose an existing category or type a new one. It is saved when this product is saved.")}
+
+                            {categories.length > 0 && (
+                                <div className="mt-3">
+                                    <p className="text-xs font-medium text-slate-400">
+                                        {t("Your categories")}
+                                    </p>
+                                    <div className="mt-2 flex flex-wrap gap-2">
+                                        {categories.map((category) => (
+                                            <button
+                                                type="button"
+                                                key={category}
+                                                onClick={() => setCategoryName(category)}
+                                                className={[
+                                                    "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                                                    categoryName.trim().toLocaleLowerCase() === category.toLocaleLowerCase()
+                                                        ? "border-violet-400 bg-violet-500/20 text-violet-100"
+                                                        : "border-slate-700 bg-slate-900 text-slate-300 hover:border-violet-400/60 hover:text-white",
+                                                ].join(" ")}
+                                            >
+                                                {category}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {visibleSuggestions.length > 0 && (
+                                <div className="mt-3">
+                                    <p className="text-xs font-medium text-slate-400">
+                                        {t("Suggested for your store")}
+                                    </p>
+                                    <div className="mt-2 flex flex-wrap gap-2">
+                                        {visibleSuggestions.map((category) => (
+                                            <button
+                                                type="button"
+                                                key={category}
+                                                onClick={() => setCategoryName(category)}
+                                                className="rounded-full border border-dashed border-slate-600 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-violet-400/70 hover:bg-violet-500/10 hover:text-white"
+                                            >
+                                                + {category}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <p className="mt-3 text-xs leading-5 text-slate-500">
+                                {t("Pick a suggestion, choose one of your categories, or create your own. It is saved when this product is saved.")}
                             </p>
                         </label>
 
