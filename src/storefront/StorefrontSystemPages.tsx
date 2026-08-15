@@ -295,7 +295,11 @@ export function ProductsPageView({
         currency,
         addToCart,
         navigateTo,
+        locale,
     } = useStorefrontRuntime();
+
+    const text = (english: string, arabic: string) =>
+        locale === "ar" ? arabic : english;
 
     const [query, setQuery] = useState("");
     const [category, setCategory] =
@@ -369,6 +373,31 @@ export function ProductsPageView({
         sort,
     ]);
 
+    const activeFilterCount =
+        Number(category !== "") + Number(inStockOnly);
+
+    const clearFilters = () => {
+        setCategory("");
+        setInStockOnly(false);
+    };
+
+    useEffect(() => {
+        if (!filtersOpen) {
+            return;
+        }
+
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setFiltersOpen(false);
+            }
+        };
+
+        window.addEventListener("keydown", closeOnEscape);
+
+        return () =>
+            window.removeEventListener("keydown", closeOnEscape);
+    }, [filtersOpen]);
+
     return (
         <main className="sf-system-page">
             <section className="sf-catalog-hero sf-container">
@@ -397,6 +426,18 @@ export function ProductsPageView({
             </section>
 
             <section className="sf-container sf-catalog-layout">
+                <button
+                    type="button"
+                    className={[
+                        "sf-catalog-filter-backdrop",
+                        filtersOpen
+                            ? "sf-catalog-filter-backdrop--open"
+                            : "",
+                    ].join(" ")}
+                    aria-label={text("Close filters", "إغلاق عوامل التصفية")}
+                    onClick={() => setFiltersOpen(false)}
+                />
+
                 <aside
                     className={[
                         "sf-catalog-filters",
@@ -404,23 +445,37 @@ export function ProductsPageView({
                             ? "sf-catalog-filters--open"
                             : "",
                     ].join(" ")}
+                    aria-label={text("Product filters", "عوامل تصفية المنتجات")}
                 >
                     <div className="sf-catalog-filters__title">
-                        <span>Filters</span>
+                        <div>
+                            <strong>{text("Filters", "التصفية")}</strong>
+                            <small>
+                                {activeFilterCount > 0
+                                    ? text(
+                                          `${activeFilterCount} active`,
+                                          `${activeFilterCount} مفعّلة`,
+                                      )
+                                    : text(
+                                          "Narrow your results",
+                                          "حدّد نتائجك",
+                                      )}
+                            </small>
+                        </div>
                         <button
                             type="button"
                             onClick={() =>
                                 setFiltersOpen(false)
                             }
                         >
-                            Close
+                            {text("Close", "إغلاق")}
                         </button>
                     </div>
 
                     {settings.showCategoryFilters &&
                         categories.length > 1 && (
                         <div className="sf-filter-group">
-                            <h3>Category</h3>
+                            <h3>{text("Category", "الفئة")}</h3>
                             {categories.map((item) => (
                                 <button
                                     type="button"
@@ -434,7 +489,7 @@ export function ProductsPageView({
                                         setCategory(item)
                                     }
                                 >
-                                <span>{item || "All"}</span>
+                                <span>{item || text("All", "الكل")}</span>
                                     {item === category && (
                                         <Check size={14} />
                                     )}
@@ -445,7 +500,7 @@ export function ProductsPageView({
 
                     {settings.showAvailabilityFilter && (
                         <div className="sf-filter-group">
-                            <h3>Availability</h3>
+                            <h3>{text("Availability", "التوفر")}</h3>
                             <label>
                                 <input
                                     type="checkbox"
@@ -456,14 +511,14 @@ export function ProductsPageView({
                                         )
                                     }
                                 />
-                                In stock only
+                                {text("In stock only", "المتوفر فقط")}
                             </label>
                         </div>
                     )}
 
                     {settings.showPriceFilter && (
                         <div className="sf-filter-group">
-                            <h3>Price</h3>
+                            <h3>{text("Price", "السعر")}</h3>
                             <div className="sf-price-preview">
                                 <span>
                                     {formatStorefrontMoney(
@@ -487,6 +542,27 @@ export function ProductsPageView({
                             />
                         </div>
                     )}
+
+                    <div className="sf-catalog-filter-actions">
+                        <button
+                            type="button"
+                            className="sf-catalog-filter-actions__clear"
+                            disabled={activeFilterCount === 0}
+                            onClick={clearFilters}
+                        >
+                            {text("Clear filters", "مسح التصفية")}
+                        </button>
+                        <button
+                            type="button"
+                            className="sf-catalog-filter-actions__apply"
+                            onClick={() => setFiltersOpen(false)}
+                        >
+                            {text(
+                                `Show ${filteredProducts.length} products`,
+                                `عرض ${filteredProducts.length} منتجات`,
+                            )}
+                        </button>
+                    </div>
                 </aside>
 
                 <div className="sf-catalog-results">
@@ -495,7 +571,7 @@ export function ProductsPageView({
                             <strong>
                                 {filteredProducts.length}
                             </strong>{" "}
-                            products
+                            {text("products", "منتجات")}
                         </div>
 
                         <div className="sf-catalog-toolbar__actions">
@@ -505,11 +581,17 @@ export function ProductsPageView({
                                 onClick={() =>
                                     setFiltersOpen(true)
                                 }
+                                aria-expanded={filtersOpen}
                             >
                                 <SlidersHorizontal
                                     size={16}
                                 />
-                                Filters
+                                {text("Filters", "التصفية")}
+                                {activeFilterCount > 0 && (
+                                    <span className="sf-filter-toggle__count">
+                                        {activeFilterCount}
+                                    </span>
+                                )}
                             </button>
 
                             <select
@@ -523,16 +605,16 @@ export function ProductsPageView({
                                 aria-label="Sort products"
                             >
                                 <option value="newest">
-                                    Newest
+                                    {text("Newest", "الأحدث")}
                                 </option>
                                 <option value="price-asc">
-                                    Price: low to high
+                                    {text("Price: low to high", "السعر: من الأقل للأعلى")}
                                 </option>
                                 <option value="price-desc">
-                                    Price: high to low
+                                    {text("Price: high to low", "السعر: من الأعلى للأقل")}
                                 </option>
                                 <option value="name">
-                                    Name
+                                    {text("Name", "الاسم")}
                                 </option>
                             </select>
                         </div>

@@ -1047,3 +1047,241 @@
         padding: 14px;
     }
 }
+
+/* =====================================================================
+   Catalog filters: a mobile bottom sheet
+   The old inherited drawer was too narrow for category names and left the
+   product list visually active behind it. A sheet keeps the current page in
+   context, gives every control a generous touch target, and works for every
+   storefront layout preset.
+   ===================================================================== */
+
+.sf-catalog-filter-backdrop,
+.sf-catalog-filter-actions {
+    display: none;
+}
+
+.sf-filter-toggle__count {
+    display: inline-grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--sf-primary);
+    color: var(--sf-primary-contrast, #fff);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+@media (max-width: 980px) {
+    .sf-catalog-filter-backdrop {
+        position: fixed;
+        z-index: 119;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        visibility: hidden;
+        opacity: 0;
+        background: color-mix(in srgb, #000 46%, transparent);
+        cursor: default;
+        transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .sf-catalog-filter-backdrop--open {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .sf-catalog-filters,
+    .sf-layout--brand-focused .sf-catalog-filters,
+    .sf-layout--minimal .sf-catalog-filters,
+    .sf-layout--product-focused .sf-catalog-filters {
+        position: fixed !important;
+        z-index: 120;
+        top: auto !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        display: flex !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: min(78dvh, 720px);
+        min-height: min(300px, 54dvh);
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0 18px calc(16px + env(safe-area-inset-bottom)) !important;
+        border: 1px solid var(--sf-mobile-line, var(--sf-border)) !important;
+        border-bottom: 0 !important;
+        border-radius: 25px 25px 0 0 !important;
+        background: var(--sf-surface) !important;
+        box-shadow: 0 -18px 60px color-mix(in srgb, #000 28%, transparent) !important;
+        transform: translateY(105%) !important;
+        transition: transform 230ms cubic-bezier(.2, .8, .2, 1) !important;
+        overscroll-behavior: contain;
+    }
+
+    .sf-catalog-filters--open,
+    .sf-layout--brand-focused .sf-catalog-filters--open,
+    .sf-layout--minimal .sf-catalog-filters--open,
+    .sf-layout--product-focused .sf-catalog-filters--open {
+        transform: translateY(0) !important;
+    }
+
+    .sf-catalog-filters__title,
+    .sf-layout--brand-focused .sf-catalog-filters__title,
+    .sf-layout--minimal .sf-catalog-filters__title {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+        display: flex;
+        min-height: 75px;
+        align-items: center;
+        padding: 20px 0 15px !important;
+        border-bottom: 1px solid var(--sf-mobile-line-soft, var(--sf-border)) !important;
+        background: var(--sf-surface);
+    }
+
+    .sf-catalog-filters__title::before {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--sf-text) 22%, transparent);
+        content: "";
+        transform: translateX(-50%);
+    }
+
+    .sf-catalog-filters__title > div {
+        display: grid;
+        gap: 2px;
+    }
+
+    .sf-catalog-filters__title strong {
+        color: var(--sf-text);
+        font-size: 17px;
+        line-height: 1.2;
+    }
+
+    .sf-catalog-filters__title small {
+        color: var(--sf-muted);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .sf-catalog-filters__title button {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border: 1px solid var(--sf-mobile-line, var(--sf-border));
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--sf-bg) 74%, var(--sf-surface));
+        color: var(--sf-text);
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .sf-filter-group,
+    .sf-layout--brand-focused .sf-filter-group,
+    .sf-layout--minimal .sf-filter-group {
+        display: block;
+        padding-block: 18px !important;
+        border-bottom: 1px solid var(--sf-mobile-line-soft, var(--sf-border)) !important;
+    }
+
+    .sf-filter-group h3,
+    .sf-layout--brand-focused .sf-filter-group h3,
+    .sf-layout--minimal .sf-filter-group h3 {
+        display: block;
+        margin: 0 0 10px !important;
+        color: var(--sf-text);
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .sf-filter-group button,
+    .sf-filter-group label,
+    .sf-layout--brand-focused .sf-filter-group button,
+    .sf-layout--brand-focused .sf-filter-group label,
+    .sf-layout--minimal .sf-filter-group button,
+    .sf-layout--minimal .sf-filter-group label {
+        min-height: 46px;
+        padding: 0 2px !important;
+        color: var(--sf-muted);
+        font-size: 14px;
+    }
+
+    .sf-filter-group button.is-active {
+        padding-inline: 12px !important;
+        border-radius: 11px;
+        background: color-mix(in srgb, var(--sf-primary) 13%, var(--sf-surface));
+        color: var(--sf-text);
+    }
+
+    .sf-filter-group label input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--sf-primary);
+    }
+
+    .sf-catalog-filter-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(108px, .72fr) minmax(0, 1.28fr);
+        gap: 9px;
+        margin-top: auto;
+        padding: 16px 0 3px;
+        background: var(--sf-surface);
+    }
+
+    .sf-catalog-filter-actions button {
+        min-height: 50px;
+        border-radius: 13px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 760;
+    }
+
+    .sf-catalog-filter-actions__clear {
+        border: 1px solid var(--sf-mobile-line, var(--sf-border));
+        background: var(--sf-bg);
+        color: var(--sf-text);
+    }
+
+    .sf-catalog-filter-actions__clear:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    .sf-catalog-filter-actions__apply {
+        border: 1px solid var(--sf-primary);
+        background: var(--sf-primary);
+        color: var(--sf-primary-contrast, #fff);
+        box-shadow: 0 10px 20px color-mix(in srgb, var(--sf-primary) 25%, transparent);
+    }
+}
+
+@media (max-width: 420px) {
+    .sf-catalog-filters,
+    .sf-layout--brand-focused .sf-catalog-filters,
+    .sf-layout--minimal .sf-catalog-filters,
+    .sf-layout--product-focused .sf-catalog-filters {
+        padding-inline: 14px !important;
+    }
+
+    .sf-catalog-filter-actions {
+        grid-template-columns: 1fr;
+    }
+}
