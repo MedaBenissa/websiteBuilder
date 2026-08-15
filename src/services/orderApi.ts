@@ -50,7 +50,7 @@ export interface Order {
     customerId?: number | null;
     customerName: string;
     customerEmail: string;
-    customerPhone: string;
+    customerPhone: string | null;
     shippingProvider?: string | null;
     shippingServiceId?: string | null;
     shippingPaymentBy?: string | null;
