@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@clerk/react";
+import { Link } from "react-router";
 import { Check, ChevronLeft, ChevronRight, LoaderCircle, RefreshCw, X } from "lucide-react";
 
 import {
@@ -224,10 +225,13 @@ export default function PlatformAdminSubscriptionsPage() {
     return (
         <main className="min-h-screen bg-[#070a13] px-4 py-8 text-slate-100 sm:px-8">
             <div className="mx-auto max-w-6xl space-y-8">
-                <header>
-                    <p className="text-sm font-semibold text-violet-300">Platform operations</p>
-                    <h1 className="mt-1 text-3xl font-bold text-white">Subscriptions</h1>
-                    <p className="mt-2 text-slate-400">Manage plan pricing and approve merchant bank-transfer proofs.</p>
+                <header className="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p className="text-sm font-semibold text-violet-300">Platform operations</p>
+                        <h1 className="mt-1 text-3xl font-bold text-white">Subscriptions</h1>
+                        <p className="mt-2 text-slate-400">Manage plan pricing and approve merchant bank-transfer proofs.</p>
+                    </div>
+                    <Link to="/platform-admin/overview" className="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:border-violet-400 hover:bg-slate-800">Merchant overview</Link>
                 </header>
 
                 {error && (

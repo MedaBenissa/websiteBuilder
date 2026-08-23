@@ -501,6 +501,7 @@ export default function ProductsPage() {
                         digitalDeliveryType: values.digitalDeliveryType,
                         digitalInstructions: values.digitalInstructions,
                         digitalCodes: values.digitalCodes,
+                        replaceAvailableDigitalCodes: values.replaceAvailableDigitalCodes,
                         ...(values.productType === "Physical"
                             ? {
                                   stockQuantity: values.stockQuantity,

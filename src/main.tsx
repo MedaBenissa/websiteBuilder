@@ -73,6 +73,7 @@ const MerchantOnboardingPage = lazy(() => import("./pages/MerchantOnboardingPage
 const ProfileSettingsPage = lazy(() => import("./pages/ProfileSettingsPage"));
 const MerchantSettingsPage = lazy(() => import("./pages/MerchantSettingsPage"));
 const MerchantBillingPage = lazy(() => import("./pages/MerchantBillingPage"));
+const PlatformAdminOverviewPage = lazy(() => import("./pages/PlatformAdminOverviewPage"));
 const PlatformAdminSubscriptionsPage = lazy(() => import("./pages/PlatformAdminSubscriptionsPage"));
 const ErpNextIntegrationPage = lazy(() => import("./pages/ErpNextIntegrationPage"));
 const IntegrationsOverviewPage = lazy(() => import("./pages/IntegrationsOverviewPage"));
@@ -475,6 +476,10 @@ function RootLayout() {
                     />
 
                     <Route element={<PlatformAdminRequiredRoute />}>
+                        <Route
+                            path="/platform-admin/overview"
+                            element={<PlatformAdminOverviewPage />}
+                        />
                         <Route
                             path="/platform-admin/subscriptions"
                             element={<PlatformAdminSubscriptionsPage />}

@@ -99,6 +99,7 @@ export interface UpdateProductPayload {
     digitalDeliveryType?: DigitalDeliveryType | null;
     digitalInstructions?: string | null;
     digitalCodes?: string[];
+    replaceAvailableDigitalCodes?: boolean;
     stockQuantity?: number;
     widthCM?: number;
     heightCM?: number;

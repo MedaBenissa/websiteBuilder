@@ -5,6 +5,7 @@ import {
     CreditCard,
     LifeBuoy,
     Settings,
+    ShieldCheck,
     ShoppingCart,
     Users,
     Store,
@@ -67,5 +68,23 @@ export const managementItems: NavigationItem[] =
             label: "Support",
             path: "/support",
             icon: LifeBuoy,
+        },
+    ];
+
+/**
+ * This list is rendered only after the client has identified a platform
+ * administrator. Server-side authorization remains the security boundary.
+ */
+export const platformAdminItems: NavigationItem[] =
+    [
+        {
+            label: "Platform overview",
+            path: "/platform-admin/overview",
+            icon: ShieldCheck,
+        },
+        {
+            label: "Platform subscriptions",
+            path: "/platform-admin/subscriptions",
+            icon: CreditCard,
         },
     ];

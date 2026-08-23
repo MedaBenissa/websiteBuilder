@@ -28,6 +28,7 @@ import {
 import {
     managementItems,
     navigationItems,
+    platformAdminItems,
     type NavigationItem,
 } from "./navigation";
 
@@ -280,6 +281,33 @@ export default function Sidebar({
                             }
                         />
                     ),
+                )}
+
+                {currentUser?.role === "PlatformAdmin" && (
+                    <>
+                        <p
+                            className={[
+                                "mb-3 mt-8 text-xs font-semibold uppercase",
+                                "tracking-[0.16em] text-violet-300",
+                                isCollapsed
+                                    ? "px-0 text-center lg:hidden"
+                                    : "px-3",
+                            ].join(" ")}
+                        >
+                            {t("Platform")}
+                        </p>
+
+                        {platformAdminItems.map(
+                            (item) => (
+                                <SidebarLink
+                                    key={item.path}
+                                    item={item}
+                                    onClick={onClose}
+                                    isCollapsed={isCollapsed}
+                                />
+                            ),
+                        )}
+                    </>
                 )}
             </nav>
 

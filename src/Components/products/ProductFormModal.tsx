@@ -56,6 +56,7 @@ export interface ProductFormValues {
     digitalDeliveryType: "Code" | null;
     digitalInstructions: string | null;
     digitalCodes: string[];
+    replaceAvailableDigitalCodes: boolean;
     colors: ProductColor[];
 }
 
@@ -171,6 +172,9 @@ export default function ProductFormModal({
     const [digitalCodesText, setDigitalCodesText] =
         useState("");
 
+    const [replaceAvailableDigitalCodes, setReplaceAvailableDigitalCodes] =
+        useState(false);
+
     const [price, setPrice] =
         useState("");
 
@@ -266,6 +270,7 @@ export default function ProductFormModal({
         setProductType(product?.productType ?? "Physical");
         setDigitalInstructions(product?.digitalInstructions ?? "");
         setDigitalCodesText("");
+        setReplaceAvailableDigitalCodes(false);
 
         setPrice(
             product
@@ -716,6 +721,10 @@ export default function ProductFormModal({
             setValidationError("You can add up to 1,000 codes at a time.");
             return;
         }
+        if (productType === "Digital" && replaceAvailableDigitalCodes && digitalCodes.length === 0) {
+            setValidationError(t("Add at least one replacement code."));
+            return;
+        }
 
         await onSubmit({
             name: normalizedName,
@@ -764,6 +773,7 @@ export default function ProductFormModal({
                 ? digitalInstructions.trim() || null
                 : null,
             digitalCodes,
+            replaceAvailableDigitalCodes: productType === "Digital" && mode === "edit" && replaceAvailableDigitalCodes,
             colors: productType === "Physical" ? colors : [],
         });
     }
@@ -1624,6 +1634,22 @@ export default function ProductFormModal({
                                     />
                                     <p className="mt-2 text-xs leading-5 text-slate-500">{t("Duplicate codes are rejected. Existing codes are never shown in full again.")}</p>
                                 </label>
+                                {mode === "edit" && (
+                                    <label className="mt-4 flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 transition hover:border-amber-300/50">
+                                        <div>
+                                            <span className="text-sm font-semibold text-amber-100">{t("Replace remaining unused codes")}</span>
+                                            <p className="mt-1 text-xs leading-5 text-amber-100/60">
+                                                {t("This permanently removes only unused codes, then adds the codes above. Reserved and delivered codes stay protected.")}
+                                            </p>
+                                        </div>
+                                        <input
+                                            type="checkbox"
+                                            checked={replaceAvailableDigitalCodes}
+                                            onChange={(event) => setReplaceAvailableDigitalCodes(event.target.checked)}
+                                            className="mt-1 h-4 w-4 shrink-0 rounded border-slate-600 bg-slate-950 text-violet-600 focus:ring-violet-500"
+                                        />
+                                    </label>
+                                )}
                                 <label className="mt-5 block">
                                     <div className="flex justify-between gap-3">
                                         <span className="text-sm font-medium text-slate-300">{t("Customer instructions")}</span>
