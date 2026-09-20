@@ -1,6 +1,12 @@
 import {
     SignOutButton,
+    useAuth,
 } from "@clerk/react";
+
+import {
+    useEffect,
+    useState,
+} from "react";
 
 import {
     LogOut,
@@ -24,6 +30,18 @@ import {
 import {
     useI18n,
 } from "../../../i18n/I18nProvider";
+
+import {
+    getStorefrontEditor,
+} from "../../../services/storefrontApi";
+
+import {
+    merchantStorefrontContactFrom,
+} from "../../../storefront/storefrontData";
+
+import {
+    hydrateStorefrontSite,
+} from "../../../storefront/storefrontPersistence";
 
 import {
     managementItems,
@@ -136,6 +154,15 @@ export default function Sidebar({
         activeMerchant,
     } = useMerchant();
 
+    const {
+        getToken,
+        isLoaded: authLoaded,
+        isSignedIn,
+    } = useAuth();
+
+    const [merchantLogoUrl, setMerchantLogoUrl] =
+        useState<string | null>(null);
+
     const displayName =
         currentUser
             ? `${currentUser.firstName} ${currentUser.lastName}`.trim()
@@ -152,6 +179,73 @@ export default function Sidebar({
             .trim()
             .charAt(0)
             .toUpperCase() || "P";
+
+    useEffect(() => {
+        const merchant = activeMerchant;
+
+        if (!merchant || !authLoaded || !isSignedIn) {
+            setMerchantLogoUrl(null);
+            return;
+        }
+
+        const cachedLogo =
+            merchantLogoCache.get(merchant.id);
+
+        if (cachedLogo !== undefined) {
+            setMerchantLogoUrl(cachedLogo);
+            return;
+        }
+
+        let cancelled = false;
+
+        void getStorefrontEditor(
+            getToken,
+            merchant.id,
+        )
+            .then((response) => {
+                const site = hydrateStorefrontSite(
+                    response.storefront,
+                    response.pages,
+                    merchant.name,
+                    merchantStorefrontContactFrom(
+                        merchant,
+                    ),
+                );
+
+                const logoUrl =
+                    site.branding.logoUrl ||
+                    site.header.logoUrl ||
+                    null;
+
+                merchantLogoCache.set(
+                    merchant.id,
+                    logoUrl,
+                );
+
+                if (!cancelled) {
+                    setMerchantLogoUrl(logoUrl);
+                }
+            })
+            .catch(() => {
+                merchantLogoCache.set(
+                    merchant.id,
+                    null,
+                );
+
+                if (!cancelled) {
+                    setMerchantLogoUrl(null);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [
+        activeMerchant,
+        authLoaded,
+        getToken,
+        isSignedIn,
+    ]);
 
     return (
         <aside
@@ -189,11 +283,28 @@ export default function Sidebar({
                     <div
                         className={[
                             "flex h-10 w-10 shrink-0 items-center justify-center",
-                            "rounded-xl bg-[#D98A16] font-bold text-[#0B1F33]",
+                            "overflow-hidden rounded-xl bg-[#D98A16] font-bold text-[#0B1F33]",
                             "shadow-lg shadow-black/20",
                         ].join(" ")}
                     >
-                        {merchantInitial}
+                        {merchantLogoUrl ? (
+                            <img
+                                src={merchantLogoUrl}
+                                alt=""
+                                className="h-full w-full bg-white object-contain p-1"
+                                onError={() => {
+                                    if (activeMerchant) {
+                                        merchantLogoCache.set(
+                                            activeMerchant.id,
+                                            null,
+                                        );
+                                    }
+                                    setMerchantLogoUrl(null);
+                                }}
+                            />
+                        ) : (
+                            merchantInitial
+                        )}
                     </div>
 
                     <div
@@ -410,3 +521,6 @@ export default function Sidebar({
         </aside>
     );
 }
+
+const merchantLogoCache =
+    new Map<number, string | null>();
