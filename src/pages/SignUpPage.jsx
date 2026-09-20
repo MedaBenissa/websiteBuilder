@@ -1,5 +1,6 @@
 import { SignUp } from "@clerk/react";
 
+import smartMasarLogo from "../assets/brand/smartmasar-logo-navy.png";
 import LanguageSwitcher from "../Components/LanguageSwitcher";
 
 export default function SignUpPage() {
@@ -12,6 +13,7 @@ export default function SignUpPage() {
 
             {/* One unified card */}
             <section className="relative z-10 w-full max-w-[440px] rounded-[24px] border border-[#0B1F33]/15 bg-white p-8 shadow-[12px_12px_0_#D98A16] sm:p-10">
+                <img src={smartMasarLogo} alt="SmartMasar" className="mx-auto mb-7 w-28" />
                 <SignUp
                     path="/sign-up"
                     signInUrl="/sign-in"

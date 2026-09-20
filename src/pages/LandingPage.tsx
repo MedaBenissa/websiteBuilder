@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 
+import smartMasarLogo from "../assets/brand/smartmasar-logo-navy.png";
 import LanguageSwitcher from "../Components/LanguageSwitcher";
 import { useI18n } from "../i18n/I18nProvider";
 
@@ -143,7 +144,9 @@ export default function LandingPage() {
             <header className="sticky top-0 z-50 border-b border-[#0B1F33]/10 bg-[#F7F5F1]/95 backdrop-blur">
                 <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-8">
                     <Link to="/" className="flex items-center gap-3" aria-label="SmartMasar home">
-                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0B1F33] text-lg font-black text-[#D98A16] shadow-[4px_4px_0_#D98A16]">S</span>
+                        <span className="flex h-10 w-[4.5rem] shrink-0 items-center" aria-hidden="true">
+                            <img src={smartMasarLogo} alt="" className="h-auto w-full" />
+                        </span>
                         <span className="text-start">
                             <strong className="block text-base tracking-tight">SmartMasar</strong>
                             <span className="block text-[11px] font-medium text-slate-500">{copy.brandLine}</span>

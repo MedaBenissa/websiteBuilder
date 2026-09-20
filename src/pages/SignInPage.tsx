@@ -1,5 +1,6 @@
 import { SignIn } from "@clerk/react";
 
+import smartMasarLogo from "../assets/brand/smartmasar-logo-navy.png";
 import LanguageSwitcher
     from "../Components/LanguageSwitcher";
 import { useI18n } from "../i18n/I18nProvider";
@@ -19,11 +20,7 @@ export default function SignInPage() {
             <section className="relative z-10 w-full max-w-[440px] overflow-hidden rounded-[24px] border border-[#0B1F33]/15 bg-white p-8 shadow-[12px_12px_0_#D98A16] sm:p-10">
                 {/* Custom header */}
                 <header className="mb-8 text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1F33] shadow-lg shadow-black/10">
-                        <span className="text-xl font-bold text-[#D98A16]">
-                            S
-                        </span>
-                    </div>
+                    <img src={smartMasarLogo} alt="SmartMasar" className="mx-auto mb-5 w-28" />
 
                     <h1 className="text-2xl font-bold tracking-tight text-[#0B1F33]">
                         {isArabic ? "مرحباً بعودتك" : "Welcome back"}
