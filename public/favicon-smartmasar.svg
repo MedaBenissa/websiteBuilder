@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0B1F33"/>
-  <text x="32" y="45" fill="#F6C36E" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="900" text-anchor="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#0B1F33"/>
+  <!-- Simplified angular A from the SmartMasar wordmark. -->
+  <path fill="#FFFFFF" d="M8 52 27 12h18l11 22H43L37.5 23H32L18.5 52H8Z"/>
+  <path fill="#FFFFFF" d="M25 52 35 34h16L41 52H25Z"/>
 </svg>
