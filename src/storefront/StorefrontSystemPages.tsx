@@ -194,7 +194,7 @@ function arabicWhatsAppOrderMessage(order: PublicOrder): string {
     const paymentMethod = bankTransfer
         ? "تحويل مصرفي"
         : ezonePay
-          ? "Ezone Pay"
+          ? "الدفع بالبطاقة"
           : "الدفع نقدًا عند الاستلام";
 
     const lines = [
@@ -214,7 +214,7 @@ function arabicWhatsAppOrderMessage(order: PublicOrder): string {
         bankTransfer
             ? "سيتم تحويل قيمة المنتجات فقط، وتُدفع رسوم التوصيل نقدًا عند الاستلام."
             : ezonePay
-              ? "تم دفع قيمة المنتجات عبر Ezone Pay، وتُدفع رسوم التوصيل نقدًا عند الاستلام."
+              ? "تم دفع قيمة المنتجات بالبطاقة، وتُدفع رسوم التوصيل نقدًا عند الاستلام."
               : "سيتم دفع قيمة المنتجات ورسوم التوصيل نقدًا عند الاستلام.",
     ];
 
@@ -2059,8 +2059,8 @@ export function CheckoutPageView() {
                 if (!order.paymentRedirectUrl || !order.paymentStatusToken) {
                     throw new Error(
                         text(
-                            "Ezone Pay did not return a valid payment page.",
-                            "لم تُرجع Ezone Pay صفحة دفع صالحة.",
+                            "A secure card payment page could not be opened.",
+                            "تعذر فتح صفحة الدفع الآمنة بالبطاقة.",
                         ),
                     );
                 }
@@ -2370,8 +2370,8 @@ export function CheckoutPageView() {
                                         <small>
                                             {paymentMethod === "EzonePay"
                                                 ? text(
-                                                      "Pay now with Ezone Pay",
-                                                      "الدفع الآن عبر Ezone Pay",
+                                                      "Pay now by card",
+                                                      "الدفع الآن بالبطاقة",
                                                   )
                                                 : text(
                                                       "Pay now by bank transfer",
@@ -2654,8 +2654,8 @@ export function CheckoutPageView() {
                             !paymentOptions.ezonePayEnabled && (
                                 <div className="sf-checkout-error">
                                     {text(
-                                        "Digital products are unavailable for checkout because the merchant has not enabled bank transfer or Ezone Pay.",
-                                        "لا يمكن إتمام شراء المنتجات الرقمية لأن التاجر لم يفعّل التحويل المصرفي أو Ezone Pay.",
+                                        "Digital products are unavailable for checkout because the merchant has not enabled bank transfer or card payment.",
+                                        "لا يمكن إتمام شراء المنتجات الرقمية لأن التاجر لم يفعّل التحويل المصرفي أو الدفع بالبطاقة.",
                                     )}
                                 </div>
                             )
@@ -2763,11 +2763,16 @@ export function CheckoutPageView() {
                                     >
                                         <CreditCard size={20} />
                                         <span>
-                                            <strong>Ezone Pay</strong>
+                                            <strong>
+                                                {text(
+                                                    "Pay by card",
+                                                    "الدفع بالبطاقة",
+                                                )}
+                                            </strong>
                                             <small>
                                                 {text(
-                                                    "Pay for products securely on Ezone Pay. Delivery is paid in cash.",
-                                                    "ادفع قيمة المنتجات بأمان عبر Ezone Pay. تُدفع رسوم التوصيل نقدًا.",
+                                                    "Pay for products securely by card. Delivery is paid in cash upon arrival.",
+                                                    "ادفع قيمة المنتجات بأمان بالبطاقة. تُدفع رسوم التوصيل نقدًا عند الاستلام.",
                                                 )}
                                             </small>
                                         </span>
@@ -3009,8 +3014,8 @@ export function CheckoutPageView() {
                                   )
                                 : paymentMethod === "EzonePay"
                                   ? text(
-                                        "Continue to Ezone Pay",
-                                        "المتابعة إلى Ezone Pay",
+                                        "Continue to card payment",
+                                        "المتابعة إلى الدفع بالبطاقة",
                                     )
                                   : text(
                                         "Place order",
@@ -3035,8 +3040,8 @@ export function CheckoutPageView() {
                                   )
                             : paymentMethod === "EzonePay"
                               ? text(
-                                    "You will be redirected to Ezone Pay to pay for the products. Delivery remains payable in cash.",
-                                    "سيتم تحويلك إلى Ezone Pay لدفع قيمة المنتجات. تبقى رسوم التوصيل مستحقة نقدًا.",
+                                    "You will be redirected to a secure card payment page for the products. Delivery remains payable in cash.",
+                                    "سيتم تحويلك إلى صفحة دفع آمنة بالبطاقة لدفع قيمة المنتجات. تبقى رسوم التوصيل مستحقة نقدًا.",
                                 )
                               : text(
                                     "The product total and delivery fee are paid in cash when the order arrives.",
@@ -3238,8 +3243,8 @@ export function CheckoutPageView() {
                                         <small>
                                             {paymentMethod === "EzonePay"
                                                 ? text(
-                                                      "Pay now with Ezone Pay",
-                                                      "الدفع الآن عبر Ezone Pay",
+                                                      "Pay now by card",
+                                                      "الدفع الآن بالبطاقة",
                                                   )
                                                 : text(
                                                       "Pay now by bank transfer",
@@ -3852,28 +3857,28 @@ export function CheckoutSuccessView() {
               ? paymentPaid
                   ? text(
                         hasDigitalItems && !hasPhysicalItems
-                            ? "Your Ezone Pay payment was confirmed. Your digital order is complete."
+                            ? "Your card payment was confirmed. Your digital order is complete."
                             : hasDigitalItems
-                              ? "Your Ezone Pay payment was confirmed. Your digital products are ready and the physical items will continue through delivery."
-                              : "Your product payment was confirmed by Ezone Pay. The delivery fee remains payable in cash when the order arrives.",
+                              ? "Your card payment was confirmed. Your digital products are ready and the physical items will continue through delivery."
+                              : "Your card payment was confirmed. The delivery fee remains payable in cash when the order arrives.",
                         hasDigitalItems && !hasPhysicalItems
-                            ? "تم تأكيد الدفع عبر Ezone Pay واكتمل طلبك الرقمي."
+                            ? "تم تأكيد الدفع بالبطاقة واكتمل طلبك الرقمي."
                             : hasDigitalItems
-                              ? "تم تأكيد الدفع عبر Ezone Pay. منتجاتك الرقمية جاهزة، وستستمر المنتجات المادية في مسار التوصيل."
-                              : "تم تأكيد دفع قيمة المنتجات عبر Ezone Pay. تبقى رسوم التوصيل مستحقة نقدًا عند استلام الطلب.",
+                              ? "تم تأكيد الدفع بالبطاقة. منتجاتك الرقمية جاهزة، وستستمر المنتجات المادية في مسار التوصيل."
+                              : "تم تأكيد دفع قيمة المنتجات بالبطاقة. تبقى رسوم التوصيل مستحقة نقدًا عند استلام الطلب.",
                     )
                   : paymentFailed
                     ? text(
-                          "The Ezone Pay payment was not completed. This order will not be prepared unless the payment is resolved.",
-                          "لم يكتمل الدفع عبر Ezone Pay. لن يتم تجهيز الطلب ما لم تتم معالجة الدفع.",
+                          "The card payment was not completed. This order will not be prepared unless the payment is resolved.",
+                          "لم يكتمل الدفع بالبطاقة. لن يتم تجهيز الطلب ما لم تتم معالجة الدفع.",
                       )
                     : text(
                           hasDigitalItems && !hasPhysicalItems
-                              ? "We are confirming your Ezone Pay payment. Your secure digital delivery is already prepared below and the codes will unlock after confirmation."
-                              : "We are confirming your Ezone Pay product payment. Do not pay again while this check is in progress. Delivery will be paid in cash.",
+                              ? "We are confirming your card payment. Your secure digital delivery is already prepared below and the codes will unlock after confirmation."
+                              : "We are confirming your card payment. Do not pay again while this check is in progress. Delivery will be paid in cash.",
                           hasDigitalItems && !hasPhysicalItems
-                              ? "جارٍ تأكيد الدفع عبر Ezone Pay. قسم التسليم الرقمي جاهز أدناه، وستصبح الأكواد قابلة للإظهار بعد التأكيد."
-                              : "جارٍ تأكيد دفع قيمة المنتجات عبر Ezone Pay. لا تدفع مرة أخرى أثناء التحقق. ستُدفع رسوم التوصيل نقدًا.",
+                              ? "جارٍ تأكيد الدفع بالبطاقة. قسم التسليم الرقمي جاهز أدناه، وستصبح الأكواد قابلة للإظهار بعد التأكيد."
+                              : "جارٍ تأكيد دفع قيمة المنتجات بالبطاقة. لا تدفع مرة أخرى أثناء التحقق. ستُدفع رسوم التوصيل نقدًا.",
                       )
               : text(
                     "Your order was created. The product total and delivery fee are payable in cash when the order arrives.",
@@ -3961,7 +3966,7 @@ export function CheckoutSuccessView() {
                     {checkingPayment && ezonePayOrder && !paymentPaid && (
                         <div className="sf-success-progress">
                             <LoaderCircle className="sf-spin" size={16} />
-                            <span>{text("Checking Ezone Pay...", "جارٍ التحقق من Ezone Pay...")}</span>
+                            <span>{text("Checking card payment...", "جارٍ التحقق من الدفع بالبطاقة...")}</span>
                         </div>
                     )}
                     {paymentCheckError && (
