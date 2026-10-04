@@ -2765,14 +2765,14 @@ export function CheckoutPageView() {
                                         <span>
                                             <strong>
                                                 {text(
-                                                    "Pay by card",
-                                                    "الدفع بالبطاقة",
+                                                    "Pay via banking services",
+                                                    "الدفع عبر الخدمات المصرفية",
                                                 )}
                                             </strong>
                                             <small>
                                                 {text(
-                                                    "Pay for products securely by card. Delivery is paid in cash upon arrival.",
-                                                    "ادفع قيمة المنتجات بأمان بالبطاقة. تُدفع رسوم التوصيل نقدًا عند الاستلام.",
+                                                    "Pay for products securely via banking services. Delivery is paid in cash upon arrival.",
+                                                    "ادفع قيمة المنتجات بأمان عبر الخدمات المصرفية. تُدفع رسوم التوصيل نقدًا عند الاستلام.",
                                                 )}
                                             </small>
                                         </span>
@@ -3014,8 +3014,8 @@ export function CheckoutPageView() {
                                   )
                                 : paymentMethod === "EzonePay"
                                   ? text(
-                                        "Continue to card payment",
-                                        "المتابعة إلى الدفع بالبطاقة",
+                                        "Continue to banking payment",
+                                        "المتابعة إلى الدفع عبر الخدمات المصرفية",
                                     )
                                   : text(
                                         "Place order",
