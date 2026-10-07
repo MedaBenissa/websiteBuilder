@@ -11,6 +11,8 @@ import type {
 
 import { useI18n } from "../../i18n/I18nProvider";
 
+import InventoryStatusBadge from "./InventoryStatusBadge";
+
 interface ProductDetailsModalProps {
     product: Product;
     currencyCode: string;
@@ -175,6 +177,12 @@ export default function ProductDetailsModal({
                                 {product.stockQuantity}{" "}
                                 {product.productType === "Digital" ? t("codes available") : t("units")}
                             </p>
+
+                            <div className="mt-2">
+                                <InventoryStatusBadge
+                                    stockQuantity={product.stockQuantity}
+                                />
+                            </div>
                         </div>
                     </div>
 
