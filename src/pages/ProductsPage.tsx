@@ -22,6 +22,7 @@ import {
 
 import AppLayout from "../Components/layout/AppLayout/AppLayout";
 import DeleteProductModal from "../Components/products/DeleteProductModal";
+import InventoryStatusBadge from "../Components/products/InventoryStatusBadge";
 import ProductDetailsModal from "../Components/products/productDetailsModal";
 
 import ProductFormModal, {
@@ -886,21 +887,18 @@ export default function ProductsPage() {
                                                         </td>
 
                                                         <td className="px-6 py-4">
-                                                            <span
-                                                                className={
-                                                                    product.stockQuantity ===
-                                                                    0
-                                                                        ? "text-sm font-medium text-rose-300"
-                                                                        : product.stockQuantity <=
-                                                                            5
-                                                                          ? "text-sm font-medium text-amber-300"
-                                                                          : "text-sm text-slate-300"
-                                                                }
-                                                            >
-                                                                {product.productType === "Digital"
-                                                                    ? t(`${product.stockQuantity} codes`)
-                                                                    : product.stockQuantity}
-                                                            </span>
+                                                            <div className="flex min-w-28 flex-col items-start gap-1.5">
+                                                                <span className="text-sm font-medium text-white">
+                                                                    {product.productType === "Digital"
+                                                                        ? t(`${product.stockQuantity} codes`)
+                                                                        : product.stockQuantity}
+                                                                </span>
+                                                                <InventoryStatusBadge
+                                                                    stockQuantity={
+                                                                        product.stockQuantity
+                                                                    }
+                                                                />
+                                                            </div>
                                                         </td>
 
                                                         <td className="px-6 py-4">
